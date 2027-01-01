@@ -359,6 +359,23 @@ What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
+## Cite
+
+If you use the benchmark, please cite it. This DOI stands for all versions and leads to the newest one:
+[10.5281/zenodo.25866553](https://doi.org/10.5281/zenodo.25866553).
+
+```bibtex
+@software{physgraspbench,
+  author    = {{SpaceAI}},
+  title     = {PhysGraspBench},
+  year      = {2027},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25866553},
+  url       = {https://github.com/Official-Space-AI/PhysGraspBench}
+}
+```
+
 ## Team
 
 PhysGraspBench is made and maintained by [SpaceAI](https://www.spaceai.co.kr/). To reach us, write to official@spaceai.co.kr.
