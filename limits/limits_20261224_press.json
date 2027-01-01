@@ -1,0 +1,10 @@
+{"format": "physgraspbench-limits", "format_version": "1.0", "version": "20261224_press", "date": "2026-12-24", "source": "press", "pilot": false, "scoring_rule": "nominal",
+ "note": "Set by the benchmark on 2026-12-24; no measured damage threshold. What the limits are and are not: docs/eval_protocol.md section 13.",
+ "entries": [
+  {"species": "tofu", "grade": "G1", "status": "Set by the benchmark, not measured", "flim_n": 1.0, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null},
+  {"species": "tofu", "grade": "G2", "status": "Set by the benchmark, not measured", "flim_n": 2.5, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null},
+  {"species": "tofu", "grade": "G3", "status": "Set by the benchmark, not measured", "flim_n": 3.4, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null}
+ ]}

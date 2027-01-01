@@ -1,0 +1,23 @@
+{
+  "id": "tofu_piece",
+  "file": "tofu_piece.npz",
+  "sha256": "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb",
+  "objects": ["tofu_g1", "tofu_g2", "tofu_g3"],
+  "units": "m",
+  "nodes": 1046,
+  "tets": 4947,
+  "extent_m": [0.02411000058054924, 0.018404176458716393, 0.02630000002682209],
+  "volume_m3": 1.1654867933732223e-05,
+  "closing_axis": "y",
+  "closing_axis_note": "The 18.4 mm side. The object rows place the piece at yaw 90 degrees, which turns this axis onto the axis the gripper pads close along.",
+  "arrays": {
+    "vertices": "tet mesh nodes [1046, 3] float32, metres, centred on the box centre",
+    "tet_indices": "tet vertex indices, flat int32, four per tet",
+    "surface_vertices": "the 8 corners of the source box, float32, metres",
+    "surface_faces": "the 12 triangles of the source box, int32"
+  },
+  "made_from": "A rectangular box of 24.11 x 18.38 x 26.30 mm, tet-meshed with a target of 4,000 tets (4,947 tets result).",
+  "size_source": "Width and depth are those of one cut piece of tofu. The height, 26.3 mm, follows from its weight at 1,020 kg/m3.",
+  "mass": "13.29 g at the density of the tofu cards, 1,140 kg/m3.",
+  "rights": "Made by SpaceAI from a box; it contains no third-party content. Released with this repository, under its LICENSE."
+}

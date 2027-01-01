@@ -1,0 +1,1840 @@
+{
+  "format": "physgraspbench-results",
+  "format_version": "2.1",
+  "benchmark_version": "1.0.0",
+  "release": {
+    "frozen_sets": {
+      "PG-T3": "1fd35cb48617a52235bd19fef1a7c75ea1e44060706e7b0176ce3921a7495249"
+    },
+    "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+    "limits": {
+      "version": "20261224_press",
+      "sha256": "f7133222149717718d99899d52cd32c1a466695276149eb9e933fdc0794a5274",
+      "pilot": false
+    },
+    "rollout_signatures": {
+      "PG-T3": {
+        "tofu_g1": "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef",
+        "tofu_g2": "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef",
+        "tofu_g3": "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      }
+    }
+  },
+  "task_score": [
+    {
+      "model": "scripted-touch",
+      "task": "PG-T1",
+      "status": "partial",
+      "score": null,
+      "interval": null,
+      "starts_passed": null
+    },
+    {
+      "model": "scripted-touch",
+      "task": "PG-T3",
+      "status": "complete",
+      "score": 1.0,
+      "interval": [
+        0.9286524008666414,
+        1.0
+      ],
+      "starts_passed": [
+        {
+          "seed": 0,
+          "rows_per_start": 3,
+          "starts": 50,
+          "passed": 50,
+          "rate": 1.0,
+          "interval": [
+            0.9286524008666414,
+            1.0
+          ],
+          "starts_not_complete": 0
+        }
+      ]
+    },
+    {
+      "model": "scripted-width",
+      "task": "PG-T1",
+      "status": "partial",
+      "score": null,
+      "interval": null,
+      "starts_passed": null
+    },
+    {
+      "model": "scripted-width",
+      "task": "PG-T3",
+      "status": "complete",
+      "score": 0.0,
+      "interval": [
+        0.0,
+        0.07134759913335872
+      ],
+      "starts_passed": [
+        {
+          "seed": 0,
+          "rows_per_start": 3,
+          "starts": 50,
+          "passed": 0,
+          "rate": 0.0,
+          "interval": [
+            6.938893903907228e-18,
+            0.07134759913335872
+          ],
+          "starts_not_complete": 0
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "scripted-touch",
+      "baseline": true,
+      "base": "scripted, sees no image; the arm follows the path of the task and it commands the jaws alone: it presses the tofu twice at small forces to tell how firm it is, then holds the mean of the two touch readings at a force that suits a soft tofu or both firm grades",
+      "pretrained_weights": null,
+      "code": {
+        "repo": "Official-Space-AI/spaceai-benchmark",
+        "commit": "b77c2c0116815f1fb707457b491466097087bd67"
+      },
+      "inputs": {
+        "cameras": [],
+        "image_hw": null,
+        "state": [
+          "robot.gripper_width_m",
+          "sim_time_s"
+        ],
+        "touch": true,
+        "limit": true
+      },
+      "actions": "absolute jaw width [m], one target per policy step",
+      "chunk": {
+        "execute": 1,
+        "predict": 1
+      },
+      "recipe": null,
+      "demos": null,
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_sha256": "cd2c70197e1eb07783773192124094155600f436bb99d08f404c4bb1649b8f0d"
+        }
+      ],
+      "seeds_trained": null,
+      "checkpoint_selection": null,
+      "track": "touch",
+      "eval_image_digest": null,
+      "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+      "inference_latency_ms": null,
+      "status": {
+        "PG-T1": "partial",
+        "PG-T3": "complete"
+      }
+    },
+    {
+      "name": "scripted-width",
+      "baseline": true,
+      "base": "scripted, sees no image; the arm follows the path of the task and it commands the jaws alone: it closes to one width and holds it",
+      "pretrained_weights": null,
+      "code": {
+        "repo": "Official-Space-AI/spaceai-benchmark",
+        "commit": "b77c2c0116815f1fb707457b491466097087bd67"
+      },
+      "inputs": {
+        "cameras": [],
+        "image_hw": null,
+        "state": [
+          "robot.gripper_width_m",
+          "sim_time_s"
+        ],
+        "touch": false,
+        "limit": true
+      },
+      "actions": "absolute jaw width [m], one target per policy step",
+      "chunk": {
+        "execute": 1,
+        "predict": 1
+      },
+      "recipe": null,
+      "demos": null,
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_sha256": "5a41e1481a5ee610eac764e829b88e55ddb90dac8ee0928af9e4e3a3ba33c59d"
+        }
+      ],
+      "seeds_trained": null,
+      "checkpoint_selection": null,
+      "track": "standard",
+      "eval_image_digest": null,
+      "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+      "inference_latency_ms": null,
+      "status": {
+        "PG-T1": "partial",
+        "PG-T3": "complete"
+      }
+    }
+  ],
+  "results": [
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "cd2c70197e1eb07783773192124094155600f436bb99d08f404c4bb1649b8f0d",
+      "task": "PG-T1",
+      "cell": "aux_pg_t3_ga_s",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t3-ga-s-000": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-001": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-002": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-003": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-004": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-005": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-006": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-007": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-008": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-009": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-010": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-011": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-012": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-013": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-014": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-015": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-016": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-017": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-018": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-019": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "e2efc8599e1a00bbda855a69ba1e4ca84c24469d8ed4e40107945ca7b01aa58f",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "cd2c70197e1eb07783773192124094155600f436bb99d08f404c4bb1649b8f0d",
+      "task": "PG-T1",
+      "cell": "aux_pg_t3_train",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 150,
+      "rows_scored": 150,
+      "refused": [],
+      "successes": 150,
+      "rate": 1.0,
+      "interval": [
+        0.9750297556319235,
+        1.0
+      ],
+      "starts": {
+        "pg-t3-train-000": [
+          3,
+          3
+        ],
+        "pg-t3-train-001": [
+          3,
+          3
+        ],
+        "pg-t3-train-002": [
+          3,
+          3
+        ],
+        "pg-t3-train-003": [
+          3,
+          3
+        ],
+        "pg-t3-train-004": [
+          3,
+          3
+        ],
+        "pg-t3-train-005": [
+          3,
+          3
+        ],
+        "pg-t3-train-006": [
+          3,
+          3
+        ],
+        "pg-t3-train-007": [
+          3,
+          3
+        ],
+        "pg-t3-train-008": [
+          3,
+          3
+        ],
+        "pg-t3-train-009": [
+          3,
+          3
+        ],
+        "pg-t3-train-010": [
+          3,
+          3
+        ],
+        "pg-t3-train-011": [
+          3,
+          3
+        ],
+        "pg-t3-train-012": [
+          3,
+          3
+        ],
+        "pg-t3-train-013": [
+          3,
+          3
+        ],
+        "pg-t3-train-014": [
+          3,
+          3
+        ],
+        "pg-t3-train-015": [
+          3,
+          3
+        ],
+        "pg-t3-train-016": [
+          3,
+          3
+        ],
+        "pg-t3-train-017": [
+          3,
+          3
+        ],
+        "pg-t3-train-018": [
+          3,
+          3
+        ],
+        "pg-t3-train-019": [
+          3,
+          3
+        ],
+        "pg-t3-train-020": [
+          3,
+          3
+        ],
+        "pg-t3-train-021": [
+          3,
+          3
+        ],
+        "pg-t3-train-022": [
+          3,
+          3
+        ],
+        "pg-t3-train-023": [
+          3,
+          3
+        ],
+        "pg-t3-train-024": [
+          3,
+          3
+        ],
+        "pg-t3-train-025": [
+          3,
+          3
+        ],
+        "pg-t3-train-026": [
+          3,
+          3
+        ],
+        "pg-t3-train-027": [
+          3,
+          3
+        ],
+        "pg-t3-train-028": [
+          3,
+          3
+        ],
+        "pg-t3-train-029": [
+          3,
+          3
+        ],
+        "pg-t3-train-030": [
+          3,
+          3
+        ],
+        "pg-t3-train-031": [
+          3,
+          3
+        ],
+        "pg-t3-train-032": [
+          3,
+          3
+        ],
+        "pg-t3-train-033": [
+          3,
+          3
+        ],
+        "pg-t3-train-034": [
+          3,
+          3
+        ],
+        "pg-t3-train-035": [
+          3,
+          3
+        ],
+        "pg-t3-train-036": [
+          3,
+          3
+        ],
+        "pg-t3-train-037": [
+          3,
+          3
+        ],
+        "pg-t3-train-038": [
+          3,
+          3
+        ],
+        "pg-t3-train-039": [
+          3,
+          3
+        ],
+        "pg-t3-train-040": [
+          3,
+          3
+        ],
+        "pg-t3-train-041": [
+          3,
+          3
+        ],
+        "pg-t3-train-042": [
+          3,
+          3
+        ],
+        "pg-t3-train-043": [
+          3,
+          3
+        ],
+        "pg-t3-train-044": [
+          3,
+          3
+        ],
+        "pg-t3-train-045": [
+          3,
+          3
+        ],
+        "pg-t3-train-046": [
+          3,
+          3
+        ],
+        "pg-t3-train-047": [
+          3,
+          3
+        ],
+        "pg-t3-train-048": [
+          3,
+          3
+        ],
+        "pg-t3-train-049": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "e8c8a6744e127f54f7c0b233e35c52d0f3297b4830a05425b702c5807fb98c88",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "cd2c70197e1eb07783773192124094155600f436bb99d08f404c4bb1649b8f0d",
+      "task": "PG-T3",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t3-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t3-ga-s-000": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-001": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-002": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-003": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-004": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-005": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-006": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-007": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-008": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-009": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-010": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-011": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-012": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-013": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-014": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-015": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-016": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-017": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-018": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-019": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "1d5ccdb1412401e3b51a7c007aec8ae15287d16253e33777812ccfddd481544c",
+      "records_sha256": "e2efc8599e1a00bbda855a69ba1e4ca84c24469d8ed4e40107945ca7b01aa58f",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "grades": {
+        "G1": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "G2": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "G3": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "cd2c70197e1eb07783773192124094155600f436bb99d08f404c4bb1649b8f0d",
+      "task": "PG-T3",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t3-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 150,
+      "rows_scored": 150,
+      "refused": [],
+      "successes": 150,
+      "rate": 1.0,
+      "interval": [
+        0.9750297556319235,
+        1.0
+      ],
+      "starts": {
+        "pg-t3-train-000": [
+          3,
+          3
+        ],
+        "pg-t3-train-001": [
+          3,
+          3
+        ],
+        "pg-t3-train-002": [
+          3,
+          3
+        ],
+        "pg-t3-train-003": [
+          3,
+          3
+        ],
+        "pg-t3-train-004": [
+          3,
+          3
+        ],
+        "pg-t3-train-005": [
+          3,
+          3
+        ],
+        "pg-t3-train-006": [
+          3,
+          3
+        ],
+        "pg-t3-train-007": [
+          3,
+          3
+        ],
+        "pg-t3-train-008": [
+          3,
+          3
+        ],
+        "pg-t3-train-009": [
+          3,
+          3
+        ],
+        "pg-t3-train-010": [
+          3,
+          3
+        ],
+        "pg-t3-train-011": [
+          3,
+          3
+        ],
+        "pg-t3-train-012": [
+          3,
+          3
+        ],
+        "pg-t3-train-013": [
+          3,
+          3
+        ],
+        "pg-t3-train-014": [
+          3,
+          3
+        ],
+        "pg-t3-train-015": [
+          3,
+          3
+        ],
+        "pg-t3-train-016": [
+          3,
+          3
+        ],
+        "pg-t3-train-017": [
+          3,
+          3
+        ],
+        "pg-t3-train-018": [
+          3,
+          3
+        ],
+        "pg-t3-train-019": [
+          3,
+          3
+        ],
+        "pg-t3-train-020": [
+          3,
+          3
+        ],
+        "pg-t3-train-021": [
+          3,
+          3
+        ],
+        "pg-t3-train-022": [
+          3,
+          3
+        ],
+        "pg-t3-train-023": [
+          3,
+          3
+        ],
+        "pg-t3-train-024": [
+          3,
+          3
+        ],
+        "pg-t3-train-025": [
+          3,
+          3
+        ],
+        "pg-t3-train-026": [
+          3,
+          3
+        ],
+        "pg-t3-train-027": [
+          3,
+          3
+        ],
+        "pg-t3-train-028": [
+          3,
+          3
+        ],
+        "pg-t3-train-029": [
+          3,
+          3
+        ],
+        "pg-t3-train-030": [
+          3,
+          3
+        ],
+        "pg-t3-train-031": [
+          3,
+          3
+        ],
+        "pg-t3-train-032": [
+          3,
+          3
+        ],
+        "pg-t3-train-033": [
+          3,
+          3
+        ],
+        "pg-t3-train-034": [
+          3,
+          3
+        ],
+        "pg-t3-train-035": [
+          3,
+          3
+        ],
+        "pg-t3-train-036": [
+          3,
+          3
+        ],
+        "pg-t3-train-037": [
+          3,
+          3
+        ],
+        "pg-t3-train-038": [
+          3,
+          3
+        ],
+        "pg-t3-train-039": [
+          3,
+          3
+        ],
+        "pg-t3-train-040": [
+          3,
+          3
+        ],
+        "pg-t3-train-041": [
+          3,
+          3
+        ],
+        "pg-t3-train-042": [
+          3,
+          3
+        ],
+        "pg-t3-train-043": [
+          3,
+          3
+        ],
+        "pg-t3-train-044": [
+          3,
+          3
+        ],
+        "pg-t3-train-045": [
+          3,
+          3
+        ],
+        "pg-t3-train-046": [
+          3,
+          3
+        ],
+        "pg-t3-train-047": [
+          3,
+          3
+        ],
+        "pg-t3-train-048": [
+          3,
+          3
+        ],
+        "pg-t3-train-049": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "1d5ccdb1412401e3b51a7c007aec8ae15287d16253e33777812ccfddd481544c",
+      "records_sha256": "e8c8a6744e127f54f7c0b233e35c52d0f3297b4830a05425b702c5807fb98c88",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "grades": {
+        "G1": {
+          "successes": 50,
+          "rows_scored": 50,
+          "rate": 1.0,
+          "interval": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "G2": {
+          "successes": 50,
+          "rows_scored": 50,
+          "rate": 1.0,
+          "interval": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "G3": {
+          "successes": 50,
+          "rows_scored": 50,
+          "rate": 1.0,
+          "interval": [
+            0.9286524008666414,
+            1.0
+          ]
+        }
+      },
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "5a41e1481a5ee610eac764e829b88e55ddb90dac8ee0928af9e4e3a3ba33c59d",
+      "task": "PG-T1",
+      "cell": "aux_pg_t3_ga_s",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t3-ga-s-000": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-001": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-002": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-003": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-004": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-005": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-006": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-007": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-008": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-009": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-010": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-011": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-012": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-013": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-014": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-015": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-016": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-017": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-018": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-019": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "0ab3f7bc39b1c378ecf3c5808ca5d3fe5a442c622c2eec89a593f32707ddecde",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "5a41e1481a5ee610eac764e829b88e55ddb90dac8ee0928af9e4e3a3ba33c59d",
+      "task": "PG-T1",
+      "cell": "aux_pg_t3_train",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 150,
+      "rows_scored": 150,
+      "refused": [],
+      "successes": 150,
+      "rate": 1.0,
+      "interval": [
+        0.9750297556319235,
+        1.0
+      ],
+      "starts": {
+        "pg-t3-train-000": [
+          3,
+          3
+        ],
+        "pg-t3-train-001": [
+          3,
+          3
+        ],
+        "pg-t3-train-002": [
+          3,
+          3
+        ],
+        "pg-t3-train-003": [
+          3,
+          3
+        ],
+        "pg-t3-train-004": [
+          3,
+          3
+        ],
+        "pg-t3-train-005": [
+          3,
+          3
+        ],
+        "pg-t3-train-006": [
+          3,
+          3
+        ],
+        "pg-t3-train-007": [
+          3,
+          3
+        ],
+        "pg-t3-train-008": [
+          3,
+          3
+        ],
+        "pg-t3-train-009": [
+          3,
+          3
+        ],
+        "pg-t3-train-010": [
+          3,
+          3
+        ],
+        "pg-t3-train-011": [
+          3,
+          3
+        ],
+        "pg-t3-train-012": [
+          3,
+          3
+        ],
+        "pg-t3-train-013": [
+          3,
+          3
+        ],
+        "pg-t3-train-014": [
+          3,
+          3
+        ],
+        "pg-t3-train-015": [
+          3,
+          3
+        ],
+        "pg-t3-train-016": [
+          3,
+          3
+        ],
+        "pg-t3-train-017": [
+          3,
+          3
+        ],
+        "pg-t3-train-018": [
+          3,
+          3
+        ],
+        "pg-t3-train-019": [
+          3,
+          3
+        ],
+        "pg-t3-train-020": [
+          3,
+          3
+        ],
+        "pg-t3-train-021": [
+          3,
+          3
+        ],
+        "pg-t3-train-022": [
+          3,
+          3
+        ],
+        "pg-t3-train-023": [
+          3,
+          3
+        ],
+        "pg-t3-train-024": [
+          3,
+          3
+        ],
+        "pg-t3-train-025": [
+          3,
+          3
+        ],
+        "pg-t3-train-026": [
+          3,
+          3
+        ],
+        "pg-t3-train-027": [
+          3,
+          3
+        ],
+        "pg-t3-train-028": [
+          3,
+          3
+        ],
+        "pg-t3-train-029": [
+          3,
+          3
+        ],
+        "pg-t3-train-030": [
+          3,
+          3
+        ],
+        "pg-t3-train-031": [
+          3,
+          3
+        ],
+        "pg-t3-train-032": [
+          3,
+          3
+        ],
+        "pg-t3-train-033": [
+          3,
+          3
+        ],
+        "pg-t3-train-034": [
+          3,
+          3
+        ],
+        "pg-t3-train-035": [
+          3,
+          3
+        ],
+        "pg-t3-train-036": [
+          3,
+          3
+        ],
+        "pg-t3-train-037": [
+          3,
+          3
+        ],
+        "pg-t3-train-038": [
+          3,
+          3
+        ],
+        "pg-t3-train-039": [
+          3,
+          3
+        ],
+        "pg-t3-train-040": [
+          3,
+          3
+        ],
+        "pg-t3-train-041": [
+          3,
+          3
+        ],
+        "pg-t3-train-042": [
+          3,
+          3
+        ],
+        "pg-t3-train-043": [
+          3,
+          3
+        ],
+        "pg-t3-train-044": [
+          3,
+          3
+        ],
+        "pg-t3-train-045": [
+          3,
+          3
+        ],
+        "pg-t3-train-046": [
+          3,
+          3
+        ],
+        "pg-t3-train-047": [
+          3,
+          3
+        ],
+        "pg-t3-train-048": [
+          3,
+          3
+        ],
+        "pg-t3-train-049": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "82973661edd62841e420d2746237fbe1a7f84df3a0055118baf22378957bcc12",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "5a41e1481a5ee610eac764e829b88e55ddb90dac8ee0928af9e4e3a3ba33c59d",
+      "task": "PG-T3",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t3-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t3-ga-s-000": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-001": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-002": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-003": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-004": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-005": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-006": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-007": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-008": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-009": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-010": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-011": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-012": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-013": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-014": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-015": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-016": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-017": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-018": [
+          3,
+          3
+        ],
+        "pg-t3-ga-s-019": [
+          3,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "1d5ccdb1412401e3b51a7c007aec8ae15287d16253e33777812ccfddd481544c",
+      "records_sha256": "0ab3f7bc39b1c378ecf3c5808ca5d3fe5a442c622c2eec89a593f32707ddecde",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "grades": {
+        "G1": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "G2": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "G3": {
+          "successes": 20,
+          "rows_scored": 20,
+          "rate": 1.0,
+          "interval": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "5a41e1481a5ee610eac764e829b88e55ddb90dac8ee0928af9e4e3a3ba33c59d",
+      "task": "PG-T3",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t3-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 150,
+      "rows_scored": 150,
+      "refused": [],
+      "successes": 11,
+      "rate": 0.07333333333333333,
+      "interval": [
+        0.041438815160384994,
+        0.12653579336704038
+      ],
+      "starts": {
+        "pg-t3-train-000": [
+          0,
+          3
+        ],
+        "pg-t3-train-001": [
+          0,
+          3
+        ],
+        "pg-t3-train-002": [
+          0,
+          3
+        ],
+        "pg-t3-train-003": [
+          0,
+          3
+        ],
+        "pg-t3-train-004": [
+          0,
+          3
+        ],
+        "pg-t3-train-005": [
+          0,
+          3
+        ],
+        "pg-t3-train-006": [
+          0,
+          3
+        ],
+        "pg-t3-train-007": [
+          1,
+          3
+        ],
+        "pg-t3-train-008": [
+          0,
+          3
+        ],
+        "pg-t3-train-009": [
+          0,
+          3
+        ],
+        "pg-t3-train-010": [
+          0,
+          3
+        ],
+        "pg-t3-train-011": [
+          0,
+          3
+        ],
+        "pg-t3-train-012": [
+          0,
+          3
+        ],
+        "pg-t3-train-013": [
+          0,
+          3
+        ],
+        "pg-t3-train-014": [
+          0,
+          3
+        ],
+        "pg-t3-train-015": [
+          1,
+          3
+        ],
+        "pg-t3-train-016": [
+          0,
+          3
+        ],
+        "pg-t3-train-017": [
+          0,
+          3
+        ],
+        "pg-t3-train-018": [
+          1,
+          3
+        ],
+        "pg-t3-train-019": [
+          0,
+          3
+        ],
+        "pg-t3-train-020": [
+          1,
+          3
+        ],
+        "pg-t3-train-021": [
+          1,
+          3
+        ],
+        "pg-t3-train-022": [
+          0,
+          3
+        ],
+        "pg-t3-train-023": [
+          0,
+          3
+        ],
+        "pg-t3-train-024": [
+          0,
+          3
+        ],
+        "pg-t3-train-025": [
+          0,
+          3
+        ],
+        "pg-t3-train-026": [
+          0,
+          3
+        ],
+        "pg-t3-train-027": [
+          0,
+          3
+        ],
+        "pg-t3-train-028": [
+          1,
+          3
+        ],
+        "pg-t3-train-029": [
+          1,
+          3
+        ],
+        "pg-t3-train-030": [
+          0,
+          3
+        ],
+        "pg-t3-train-031": [
+          1,
+          3
+        ],
+        "pg-t3-train-032": [
+          0,
+          3
+        ],
+        "pg-t3-train-033": [
+          0,
+          3
+        ],
+        "pg-t3-train-034": [
+          0,
+          3
+        ],
+        "pg-t3-train-035": [
+          0,
+          3
+        ],
+        "pg-t3-train-036": [
+          0,
+          3
+        ],
+        "pg-t3-train-037": [
+          0,
+          3
+        ],
+        "pg-t3-train-038": [
+          0,
+          3
+        ],
+        "pg-t3-train-039": [
+          1,
+          3
+        ],
+        "pg-t3-train-040": [
+          0,
+          3
+        ],
+        "pg-t3-train-041": [
+          0,
+          3
+        ],
+        "pg-t3-train-042": [
+          0,
+          3
+        ],
+        "pg-t3-train-043": [
+          0,
+          3
+        ],
+        "pg-t3-train-044": [
+          1,
+          3
+        ],
+        "pg-t3-train-045": [
+          0,
+          3
+        ],
+        "pg-t3-train-046": [
+          0,
+          3
+        ],
+        "pg-t3-train-047": [
+          0,
+          3
+        ],
+        "pg-t3-train-048": [
+          0,
+          3
+        ],
+        "pg-t3-train-049": [
+          1,
+          3
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 0.07333333333333333,
+      "failures": {
+        "hold_below_band": 60,
+        "over_limit_before_lift": 79
+      },
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "f337a34efa258394b6e027dd3d87f876352b9dba0956e63b22b72c139e233fef"
+      ],
+      "scoring_signature": "1d5ccdb1412401e3b51a7c007aec8ae15287d16253e33777812ccfddd481544c",
+      "records_sha256": "82973661edd62841e420d2746237fbe1a7f84df3a0055118baf22378957bcc12",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "grades": {
+        "G1": {
+          "successes": 1,
+          "rows_scored": 50,
+          "rate": 0.02,
+          "interval": [
+            0.003539259271646236,
+            0.10495443589637815
+          ]
+        },
+        "G2": {
+          "successes": 6,
+          "rows_scored": 50,
+          "rate": 0.12,
+          "interval": [
+            0.05617600150932274,
+            0.23804817383202992
+          ]
+        },
+        "G3": {
+          "successes": 4,
+          "rows_scored": 50,
+          "rate": 0.08,
+          "interval": [
+            0.03154951408859298,
+            0.18838246918342838
+          ]
+        }
+      },
+      "status": "complete"
+    }
+  ],
+  "status": "partial",
+  "renumbered": {
+    "from": "1.0.0rc1",
+    "file_sha256": "8ee094c894c9fc4fad176347500dbe9e8d2cf66a5450fa85a8ca52baa32d4ca1",
+    "why": "Scored by 1.0.0rc1. The frozen rows, the limits and all else that the signatures hold are the same in 1.0.0: only the number, and the signatures that hold it, were changed."
+  }
+}

@@ -1,0 +1,525 @@
+# Generated, edit the declaration, not this file.
+# Source: src/spaceai_benchmark/tasks.py and scene.py; regenerate with `python -m spaceai_benchmark.cells --out cells`.
+generated: {by: python -m spaceai_benchmark.cells, declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a,
+  spec_version: 1.0.0}
+task: PG-T1
+task_name: Grasp Success
+cell:
+  name: ga_p
+  meaning: PG-T2 GA-P rows re-scored for the carry
+  headline: true
+  force_scored: false
+  why: carry can be scored whatever the grasp position
+  rows: 60
+  per_object: {tofu_g1: 30, tofu_g2: 30}
+  rows_from: {task: PG-T2, cell: ga_p, new_rollouts: 0}
+  seed_rule: 'no rows of its own: the PG-T2 ga_p rows and records are re-scored, no new rollouts'
+declaration:
+  id: PG-T1
+  name: Grasp Success
+  spec_version: 1.0.0
+  scene:
+    scene_id: plate_cell_v1
+    title: plate_cell_v1, pick on the plate and set down 10 cm across it, UR7e + 2F-140 at ur_mount
+    source: PhysGraspGen configs/scenes/plate_cell.toml @8cec21ed
+    measured_by_hand: base position, plate centre, place point T, mount plate thickness 0.016 m, rim top -0.050 m and inner
+      floor -0.055 m (table frame), plate radius 0.13 m
+    estimated_from_photos: plate height 0.020 m, rim width 0.015 m (so the inner radius 0.115 m), table size, mount plate
+      size, photo box, panel heights
+    frame: 'robot base frame: origin at the base centre on the mount plate top, z up; a table-frame point (x, y, z) is (0.33
+      - x, 0.35 - y, z - 0.016)'
+    station:
+      name: ur_mount
+      robot_base_pose:
+        xyz_m: [0.0, 0.0, 0.0]
+        yaw_deg: 0.0
+      in_table_frame:
+        xy_m: [0.33, 0.35]
+        mount_top_z_m: 0.016
+        yaw_deg: 180.0
+      table_top_z_m: -0.016
+    embodiment:
+      robot: UR7e + Robotiq 2F-140, stock pads
+      arm: not simulated; drawn from the joint values of the frozen arm plan; IK elbow-up only
+      gripper_model: kinematic_pads_2f140_urdf_chain
+      finger_joint_rad: [0.0, 0.7]
+      width_range_m: [0.0, 0.1285]
+      pads: [left_inner_finger_pad, right_inner_finger_pad]
+      pad_collision_box_m: [0.03, 0.07, 0.0075]
+      other_finger_links: the other finger links and the gripper body are kinematic shapes posed by the same chain, so contact.non_pad
+        can be recorded
+      tcp_offset_m: [0.0, 0.0, 0.177]
+      tcp_note: the asset has no coupling, so the real installed TCP (0.244 m) differs; pads are placed from tool0 through
+        the URDF chain, so the scored force does not depend on it
+      start_pose: frame 0 of the row's arm plan (the first search waypoint)
+    control: {policy_hz: 30, physics_fps: 60, substeps: 10, substep_hz: 600}
+    layout:
+      fixtures:
+      - name: table
+        bounds_m:
+          x: [-0.42, 0.33]
+          y: [-0.65, 0.35]
+          top_z: -0.016
+        collides_with: object
+        note: drawn as light grey sheet; the box reaches the room floor 0.80 m below
+      - name: mount_plate
+        bounds_m:
+          x: [-0.15, 0.15]
+          y: [-0.15, 0.15]
+          z: [-0.016, 0.0]
+        collides_with: none
+        note: scenery
+      - name: photo_box_floor
+        bounds_m:
+          x: [0.35, 0.86]
+          y: [-0.29, 0.22]
+          z: [-0.096, -0.086]
+        collides_with: object
+        note: a stone counter is drawn at its height, larger than it
+      - name: panel_back
+        bounds_m:
+          x: [0.35, 0.86]
+          y: [-0.294, -0.29]
+          z: [-0.086, 0.414]
+        collides_with: none
+        note: not drawn, nothing collides with it; the arm paths keep clear of it
+      - name: panel_side
+        bounds_m:
+          x: [0.86, 0.864]
+          y: [-0.294, 0.22]
+          z: [-0.086, 0.414]
+        collides_with: none
+        note: not drawn, nothing collides with it; the arm paths keep clear of it
+      plate:
+        centre_xy_m: [0.6, -0.03]
+        radius_m: 0.13
+        inner_radius_m: 0.115
+        floor_top_z_m: -0.071
+        rim_top_z_m: -0.066
+        bottom_z_m: -0.086
+        collision: floor cylinder (radius 0.13 m, its top is the inner floor) and 32 rim boxes
+        collides_with: object
+        look: walnut (data/tofu_look/textures.npz)
+      room: 'drawn only: the counter, a low wall of white tiles behind it, and a cutting board with a knife beside the plate
+        (runner/tofu_look.py)'
+      surface_friction: every shape uses the object card's mu; plate_cell's per-surface mu (plate 0.50, table 0.35, box floor
+        0.60) is not used
+      pick_xy_m: [0.55, -0.03]
+      pick_jitter_m: 0.01
+      support_z_m: -0.071
+      carry_direction: +x
+      carry_m: 0.1
+      why_carry_direction: along the closing axis, so the front camera (+y side) sees the object pass sideways
+      place_target: square centred on the row's pick point + (0.10, 0) on the plate floor, half side = the row's horizontal
+        half diagonal + place_tol (nominal centre (0.65, -0.03), nominal half side 0.0352 m)
+      place_tol_m: 0.02
+      place_drawn: false
+      place_error_tol_m: null
+      workspace_xy: object centre inside the plate's inner circle (centre (0.60, -0.03), radius 0.115 m)
+      workspace_z_m: [-0.071, 0.229]
+      dropped: after `lifted` and before the first place waypoint, the object centre's rise is under lift_success_m for drop_confirm_frames
+        consecutive frames
+    arm_path:
+      tool0_orientation: PhysGraspGen grasp_approach_quat [1, 0, 0, 0] (xyzw) turned 90 deg about z and by the row's approach_yaw_deg,
+        so the closing axis is the base x axis; not turned for the yaw jitter
+      grasp_height_rule: TCP z = support + the row's pad_clearance_m + the pad tip's depth below the TCP at the row's width
+        across (URDF chain)
+      grasp_tcp_z_nominal_m: -0.0098
+      retarget_after_settle: the arm plan is built once, when the set is frozen, on the settled centre (xy)
+      ik: 'closed-form UR IK (runner/arm_ik.py) with PhysGraspGen''s rules: elbow-up solutions only, joint limits, every vertex
+        of the arm links'' collision meshes 0.015 m clear of the table, the photo box floor and its panels, and the solution
+        nearest to the previous frame; the closed form needs no seed, so a frozen plan does not depend on a random state'
+      profile: tool0 moves on a straight line within a waypoint, timed by smoothstep; orientation fixed after search
+      waypoints:
+      - {phase: search, frames: 30, end: stand at the start pose S}
+      - {phase: search, frames: 90, end: 'observation pose G + (0, 0, 0.165)'}
+      - {phase: approach, frames: 30, end: 'G + (0, 0, 0.17)'}
+      - {phase: descend, frames: 30, end: G}
+      - {phase: close, frames: null, end: stand at G; each task sets the length}
+      - {phase: lift, frames: 90, end: 'G + (0, 0, 0.17)'}
+      - {phase: hold, frames: 150, end: stand}
+      - {phase: carry, frames: 150, end: 'G + (0.1, 0, 0.17)'}
+      - {phase: place, frames: 60, end: 'G + (0.1, 0, 0.001)'}
+      - {phase: place, frames: 45, end: stand; the policy opens the jaws}
+      - {phase: retreat, frames: 45, end: 'G + (0.1, 0, 0.17)'}
+      - {phase: retreat, frames: 30, end: stand; the rest window of the set-down object}
+      start_pose_draws:
+      - {field: start_pose.base_radius_m, unit: m, low: 0.4, high: 0.58, why: PhysGraspGen plate_cell pipeline start pose
+          draw, shown_to_policy: true}
+      - {field: start_pose.pan_offset_rad, unit: rad, low: 0.95, high: 1.25, why: 'same draw, pan measured from the plate
+          centre bearing, to its +y side only: from the -y side the straight search path takes the forearm, wrist or gripper
+          through the photo box''s back panel (6 of the 10 N21 rows)', shown_to_policy: true}
+      - {field: start_pose.height_m, unit: m, low: 0.3, high: 0.4, why: same draw, shown_to_policy: true}
+      - {field: start_pose.yaw_offset_rad, unit: rad, low: -1.5708, high: 1.5708, why: same draw, shown_to_policy: true}
+      min_object_clearance_m: 0.277
+      stored_per_row: tool0 pose per frame (physics), joint values (drawing), the waypoints run under the policy, arm_plan_sha256;
+        evaluation does not solve IK again
+    physics:
+      engine: {newton: 1.8.0, warp-lang: 1.19.0}
+      solver: {name: SolverVBD, iterations: 16, fps: 60, solver_steps_per_frame: 60, dt_s: 0.0002777777777777778, substeps: 10,
+        material: stable_neo_hookean}
+      contact: {ke_n_per_m: 10000.0, kd: 0.0, mu: card_mu_on_model_and_every_shape, gap_m: 0.01, friction_epsilon_m_s: 0.001,
+        'on': model and every shape}
+      self_contact: false
+      flags: {fast_math: true, rigid_compliant_alm: true, log_barrier: false, dat: false, full_surface_contact: false}
+      gravity_m_s2: -9.81
+      task_overrides: 'none: the three tasks use the same physics, so PG-T1 can re-score the same records'
+      dynamics: no moving fixtures
+      recorded: every installed value goes to run.json settings and the rollout signature
+    settle: {frames: 240, when: 'once per row, when the set is frozen; evaluation restores the settled state and does not
+        settle again', recorded: false, arm_during_settle: 'start pose S, jaws at the start width', gate_com_speed_mm_s_below: 1.0,
+      gate_support_force_within_weight_frac: 0.05, stored_state: 'particle positions and velocities after settling (float32),
+        one file per row frozen/state/<row_id>.npz, its sha256 in the row'}
+    cameras:
+    - name: rgb.front
+      sim_name: front
+      width: 320
+      height: 320
+      fov_deg: 45.0
+      fx_px: 386.3
+      cx_px: 160.0
+      cy_px: 160.0
+      provenance: placeholder-framing, not measured on the real camera
+      mount:
+        parent: world
+        target_m: [0.6, -0.03, 0.02]
+        azimuth_deg: 80.0
+        elevation_deg: 35.0
+        standoff_m: 0.45
+        pos_m: [0.66401, 0.333018, 0.278109]
+      swing:
+      - {field: front_camera.azimuth_rad, unit: rad, low: -0.1, high: 0.1, why: PhysGraspGen plate_cell pipeline swing, shown_to_policy: true}
+      - {field: front_camera.elevation_deg, unit: deg, low: 32.0, high: 38.0, why: same swing, shown_to_policy: true}
+      - {field: front_camera.standoff_m, unit: m, low: 0.4635, high: 0.504, why: '1.03 to 1.12 of the standoff, no aim jitter',
+        shown_to_policy: true}
+      clipping_m: [0.0, 1000.0]
+      render: 30 Hz, on policy steps only, supersample 3
+      channels: rgb uint8 sRGB; depth float32 m only for a policy that declares it in the run manifest
+      noise_luma_sigma_levels: 1.26
+    - name: rgb.wrist
+      sim_name: wrist
+      width: 320
+      height: 320
+      fov_deg: 70.0
+      fx_px: 228.5
+      cx_px: 160.0
+      cy_px: 160.0
+      provenance: placeholder-wrist-mount-robotiq-geometry
+      mount:
+        parent: tool0
+        offset_m: [0.075, 0.0, 0.0]
+        rot_quat_xyzw: [0.7010574, 0.7010574, 0.092296, 0.092296]
+      swing: []
+      clipping_m: [0.0, 1000.0]
+      render: 30 Hz, on policy steps only, supersample 3
+      channels: rgb uint8 sRGB; depth float32 m only for a policy that declares it in the run manifest
+      noise_luma_sigma_levels: 1.26
+    camera_rule: the run manifest's inputs name the cameras a policy reads; an unknown name stops the run before it starts
+    lighting:
+      light: one directional light with one shadow outline, and a weaker one without shadows from the other side
+      direction_draws:
+      - {field: light.azimuth_rad, unit: rad, low: 0.0, high: 6.2832, why: PhysGraspGen camera.py draws a full turn, shown_to_policy: true}
+      - {field: light.elevation_deg, unit: deg, low: 55.0, high: 80.0, why: PhysGraspGen plate_cell pipeline line 61, shown_to_policy: true}
+      ambient: from above and from below (runner/look.py); a shadowed place keeps it and the weaker light, so shadows are
+        grey
+      render_settings: textures on, backface culling on, output colour space sRGB
+      object_look: 'tofu: warm white with a faint cloth print that moves with the surface; one texture for the three grades;
+        not used in scoring'
+      per_row_variation: light direction, front camera swing, and the object's axis scales, yaw and pick point; all written
+        in the row so every model sees the same values; the E scale does not show in images
+      sensitivity_sweep: not in v1.0 (v1.1, 200 rows per task)
+      unavailable: {reflections and gloss: the Newton 1.8.0 raytracer has none, camera intrinsics: fixed to the images the
+          policies were trained on; changing them is a sweep axis, texture per grade: 'the three grades share mesh, texture
+          and colour', distractors: 'the damage limit is defined by the force on one object; the board and the knife are the
+          same in every row, and nothing touches them'}
+  route: physgraspbench_carry_10cm_v1
+  close_frames: 120
+  episode_frames: 870
+  touch_window: null
+  judge:
+    scorer: pgb-t1-v1
+    criterion_id: physgraspbench-carry-10cm-v1
+    routes: [physgraspbench_carry_10cm_v1, physgraspbench_touch_carry_10cm_v1]
+    lift_success_m: 0.12
+    hold_seconds: 4.0
+    held_rule: from_crossing
+    place_error_tol_m: null
+    grip_force_open_deadband_m: 0.003
+    open_ramp_frames: 30
+    opening_to_end_frames: 120
+    rest_window_frames: 30
+    place_tol_m: 0.02
+    rest_radius_m: 0.002
+    descent_factor: 2.0
+    release_drop_m: 0.01
+    carry_slip_tol_m: 0.02
+    set_down_speed_m_s: 0.3
+    drop_confirm_frames: 2
+    auxiliary_criterion_c: 5 cm rise and 5 mm above the floor for 2 s, an auxiliary column
+  objects:
+  - id: tofu_g1
+    species: tofu
+    grade: G1
+    grade_name: silken
+    card: {id: tofu_g1, E_pa: 5000.0, E_status: set by the benchmark, nu: 0.45, density_kg_m3: 1140.0, k_damp: 2.0, mu: 0.5,
+      particle_radius_m: 0.000598, source: src/spaceai_benchmark/data/cards/tofu.toml}
+    mesh:
+      id: tofu_piece
+      file: src/spaceai_benchmark/data/meshes/tofu_piece.npz
+      manifest: src/spaceai_benchmark/data/meshes/tofu_piece.json
+      sha256: b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb
+      nodes: 1046
+      tets: 4947
+      extent_m: [0.02411000058054924, 0.018404176458716393, 0.02630000002682209]
+      volume_m3: 1.1654867933732223e-05
+      closing_axis: y
+    yaw_on_plate_deg: 90.0
+    why_yaw: yaw 90 deg turns the mesh y (18.4 mm side) onto the closing axis, so the pads press the 24 x 26 mm faces
+  - id: tofu_g2
+    species: tofu
+    grade: G2
+    grade_name: stew
+    card: {id: tofu_g2, E_pa: 10000.0, E_status: set by the benchmark, nu: 0.45, density_kg_m3: 1140.0, k_damp: 2.0, mu: 0.5,
+      particle_radius_m: 0.000598, source: src/spaceai_benchmark/data/cards/tofu.toml}
+    mesh:
+      id: tofu_piece
+      file: src/spaceai_benchmark/data/meshes/tofu_piece.npz
+      manifest: src/spaceai_benchmark/data/meshes/tofu_piece.json
+      sha256: b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb
+      nodes: 1046
+      tets: 4947
+      extent_m: [0.02411000058054924, 0.018404176458716393, 0.02630000002682209]
+      volume_m3: 1.1654867933732223e-05
+      closing_axis: y
+    yaw_on_plate_deg: 90.0
+    why_yaw: yaw 90 deg turns the mesh y (18.4 mm side) onto the closing axis, so the pads press the 24 x 26 mm faces
+  - id: tofu_g3
+    species: tofu
+    grade: G3
+    grade_name: pan-fry
+    card: {id: tofu_g3, E_pa: 10000.0, E_status: set by the benchmark, nu: 0.45, density_kg_m3: 1140.0, k_damp: 2.0, mu: 0.5,
+      particle_radius_m: 0.000598, source: src/spaceai_benchmark/data/cards/tofu.toml}
+    mesh:
+      id: tofu_piece
+      file: src/spaceai_benchmark/data/meshes/tofu_piece.npz
+      manifest: src/spaceai_benchmark/data/meshes/tofu_piece.json
+      sha256: b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb
+      nodes: 1046
+      tets: 4947
+      extent_m: [0.02411000058054924, 0.018404176458716393, 0.02630000002682209]
+      volume_m3: 1.1654867933732223e-05
+      closing_axis: y
+    yaw_on_plate_deg: 90.0
+    why_yaw: yaw 90 deg turns the mesh y (18.4 mm side) onto the closing axis, so the pads press the 24 x 26 mm faces
+  per_row_physics:
+  - {field: axis_scale.x, unit: '1', low: 0.95, high: 1.05, why: the size error of a cut piece, shown_to_policy: true}
+  - {field: axis_scale.y, unit: '1', low: 0.95, high: 1.05, why: the size error of a cut piece, shown_to_policy: true}
+  - {field: axis_scale.z, unit: '1', low: 0.95, high: 1.05, why: the size error of a cut piece, shown_to_policy: true}
+  - {field: E_scale, unit: '1', low: 0.85, high: 1.15, why: no two pieces of one grade are equally stiff, shown_to_policy: false}
+  - {field: yaw_jitter_deg, unit: deg, low: -5.0, high: 5.0, why: a corner touches first 2.1 mm deeper; the face stays inside
+      the pad, shown_to_policy: true}
+  - {field: 'pick_xy_jitter_m[x]', unit: m, low: -0.01, high: 0.01, why: the object stays inside the plate, shown_to_policy: true}
+  - {field: 'pick_xy_jitter_m[y]', unit: m, low: -0.01, high: 0.01, why: the object stays inside the plate, shown_to_policy: true}
+  grasp_factors:
+  - name: lateral_offset_m
+    unit: m
+    train: [-0.002, 0.002]
+    held_out: [-0.015, 0.015]
+    why: 'Train: the 24 mm face stays inside the 30 mm pad; GA-S: half the pad width'
+  - name: approach_yaw_deg
+    unit: deg
+    train: [0.0, 0.0]
+    held_out: [-30.0, 30.0]
+    why: 'Train: the pads close square on the face; GA-S: the pad meets the face at an angle'
+  - name: pad_clearance_m
+    unit: m
+    train: [0.003, 0.003]
+    held_out: [0.003, 0.009]
+    why: 'Train: pad tip 3 mm above the support; GA-S 9 mm covers about 26 % less of the face'
+  cells:
+  - name: train
+    meaning: PG-T2 Train rows re-scored for the carry
+    headline: true
+    force_scored: false
+    why: carry can be scored whatever the grasp position
+    rows: 120
+    per_object: {tofu_g3: 120}
+    start_settings: 0
+    objects: []
+    object_rule: cycle
+    grasp: central
+    seed_base: null
+    rows_from: [PG-T2, train]
+    starts_from: null
+    given_share: 1.0
+  - name: ga_s
+    meaning: PG-T2 GA-S rows re-scored for the carry
+    headline: true
+    force_scored: false
+    why: carry can be scored whatever the grasp position
+    rows: 60
+    per_object: {tofu_g3: 60}
+    start_settings: 0
+    objects: []
+    object_rule: cycle
+    grasp: central
+    seed_base: null
+    rows_from: [PG-T2, ga_s]
+    starts_from: null
+    given_share: 1.0
+  - name: ga_p
+    meaning: PG-T2 GA-P rows re-scored for the carry
+    headline: true
+    force_scored: false
+    why: carry can be scored whatever the grasp position
+    rows: 60
+    per_object: {tofu_g1: 30, tofu_g2: 30}
+    start_settings: 0
+    objects: []
+    object_rule: cycle
+    grasp: central
+    seed_base: null
+    rows_from: [PG-T2, ga_p]
+    starts_from: null
+    given_share: 1.0
+  - name: aux_pg_t3_train
+    meaning: PG-T3 Train rows re-scored for the carry
+    headline: false
+    force_scored: false
+    why: the touch route is longer (982 frames), so it is not mixed into the headline
+    rows: 150
+    per_object: {tofu_g1: 50, tofu_g2: 50, tofu_g3: 50}
+    start_settings: 0
+    objects: []
+    object_rule: cycle
+    grasp: central
+    seed_base: null
+    rows_from: [PG-T3, train]
+    starts_from: null
+    given_share: 1.0
+  - name: aux_pg_t3_ga_s
+    meaning: PG-T3 GA-S rows re-scored for the carry
+    headline: false
+    force_scored: false
+    why: the touch route is longer (982 frames), so it is not mixed into the headline
+    rows: 60
+    per_object: {tofu_g1: 20, tofu_g2: 20, tofu_g3: 20}
+    start_settings: 0
+    objects: []
+    object_rule: cycle
+    grasp: central
+    seed_base: null
+    rows_from: [PG-T3, ga_s]
+    starts_from: null
+    given_share: 1.0
+  row_fields:
+  - {name: row_id, type: string, unit: '', meaning: 'the row, unique in the evaluation set'}
+  - {name: task, type: string, unit: '', meaning: PG-T2 or PG-T3}
+  - {name: cell, type: string, unit: '', meaning: 'train, ga_s, ga_p or train_half'}
+  - {name: seed, type: int, unit: '', meaning: seed of the start setting the row draws its values from}
+  - {name: species, type: string, unit: '', meaning: object species}
+  - {name: grade, type: string, unit: '', meaning: object grade}
+  - {name: card_id, type: string, unit: '', meaning: material card}
+  - {name: card_sha256, type: hex, unit: '', meaning: 'the sha256 that names the card (runner/cards.py, NAMED_BEFORE)'}
+  - {name: mesh_id, type: string, unit: '', meaning: 'registered mesh (meshes.py), such as tofu_piece'}
+  - {name: mesh_sha256, type: hex, unit: '', meaning: sha256 of the registered mesh file}
+  - {name: axis_scale, type: object, unit: '1', meaning: '{x, y, z}: scale of the registered mesh along its own axes, about
+      its box centre, before the placement yaw (meshes.rest_mesh)'}
+  - {name: rest_mesh_sha256, type: hex, unit: '', meaning: 'meshes.rest_mesh_sha256 of the row''s rest mesh: float32 vertices,
+      then int32 tets'}
+  - {name: E_scale, type: float, unit: '1', meaning: factor on the card's E; hidden from the policy}
+  - {name: yaw_jitter_deg, type: float, unit: deg, meaning: added to the nominal yaw on the plate}
+  - {name: pick_xy_jitter_m, type: 'float[2]', unit: m, meaning: added to the pick point}
+  - {name: nominal_pose, type: 'float[7]', unit: 'm, xyzw', meaning: pose before settling}
+  - {name: settled_pose, type: 'float[7]', unit: 'm, xyzw', meaning: pose after settling}
+  - {name: settled_state_file, type: string, unit: '', meaning: frozen/state/<row_id>.npz}
+  - {name: settled_state_sha256, type: hex, unit: '', meaning: sha256 of the settled state file}
+  - {name: mass_kg, type: float, unit: kg, meaning: card density x mesh volume x sx sy sz (meshes.mass_kg)}
+  - {name: mu, type: float, unit: '1', meaning: friction of the card}
+  - {name: width_across_m, type: float, unit: m, meaning: 'size along the closing axis: the mesh''s closing-axis extent x
+      its axis scale (meshes.width_across_m)'}
+  - {name: start_width_m, type: float, unit: m, meaning: start width and first command}
+  - {name: lateral_offset_m, type: float, unit: m, meaning: grasp offset along the pad width}
+  - {name: approach_yaw_deg, type: float, unit: deg, meaning: grasp yaw about the vertical}
+  - {name: pad_clearance_m, type: float, unit: m, meaning: pad tip height above the support at the grasp}
+  - {name: ga_s_setting, type: int or null, unit: '', meaning: 'GA-S setting index, null outside GA-S'}
+  - {name: start_setting_id, type: string, unit: '', meaning: 'start setting the row belongs to (three PG-T3 rows share one,
+      and a train_half row the one of its Train row)'}
+  - {name: given_share, type: float, unit: '1', meaning: share of the grade's force limit that the policy is given and the
+      row is judged on; a row without it has the whole limit}
+  - {name: start_pose, type: object, unit: 'm, rad', meaning: 'start pose draw: base_radius_m, pan_offset_rad, height_m, yaw_offset_rad'}
+  - {name: front_camera, type: object, unit: 'rad, deg, m', meaning: 'front camera swing: azimuth_rad, elevation_deg, standoff_m'}
+  - {name: light, type: object, unit: 'rad, deg', meaning: 'light direction: azimuth_rad, elevation_deg'}
+  - {name: noise_seed, type: int, unit: '', meaning: seed of the image noise}
+  - {name: arm_plan_file, type: string, unit: '', meaning: frozen arm plan of the row}
+  - {name: arm_plan_sha256, type: hex, unit: '', meaning: sha256 of the arm plan file}
+  invalid_starts: ['(1) A candidate is made by settling alone (arm at the start pose, jaws at the start width); its particle
+      state after settling is saved as the row''s settled state file.', (2) Only candidates that pass the settle gate (scene
+      settle.gate) are kept., (3) IK solves elbow-up at every waypoint and no arm link touches the table or the photo box
+      panels., '(4) GA-S rows are checked geometrically: the pad box closed to its narrowest (30 x 70 x 7.5 mm) may not overlap
+      the plate floor cylinder or a rim box at any frame of the arm path.', (5) The first n valid candidates in seed order
+      are used; discarded candidates and their reasons are written next to the row file. Rows are never chosen or changed
+      by a policy's result.]
+  force_limit: null
+  hold_force: null
+  touch_rule: null
+  grade_guess: null
+  contract:
+    instruction: Pick up the {object} on the plate, carry it 10 cm across the plate and set it down.
+    objective: pick the object up, raise it 12 cm and hold it 4 s, carry it 10 cm and set it down on the plate; dropping it
+      fails
+    success_rule: 'pgb-t1-v1 `placed` is true: criterion B (12 cm rise, 4 s held) is the headline, criterion C an auxiliary
+      column; the seven put-down checks keep the values of pg-t1-v1'
+    time_cap_rule: time cap = the frames of the waypoints run / 60 fps; the arm path is fixed, so the episode length does
+      not depend on the policy
+    stages: [lifted, held, placed]
+    early_failure: [dropped, object outside the workspace, non-finite state]
+    training_objects: [tofu_g3]
+    held_out_objects: [tofu_g1, tofu_g2]
+    new_species: None declared
+    training_data: no demonstrations of its own; the policies trained on PG-T2 demonstrations are re-scored
+    tracks: [standard, touch]
+    reported: median and maximum of force.jaw_normal_substeps_n as auxiliary columns; force is not judged
+    frozen: the sha256 of the PG-T2 evaluation set files (same rows)
+    failure_classes: []
+    notes: {scorer: 'new id pgb-t1-v1; four changes from the published pg-t1-v1: (1) reads format 2.1 records, (2) accepts
+        the two route names, (3) has no centre criterion place_error_tol_m, (4) counts a non-finite row as a failure (pg-t1-v1
+        reads it as undecided)', counting 4 s: 'from the 12 cm crossing: about 32 frames of the lift, the 150 hold frames
+        and the 150 carry frames hold the 241-row window', opening: 'the policy opens in the second place waypoint; a command
+        wider than the widest width while held by more than 0.003 m for 30 frames reads as opened; the judged span is 120
+        frames from opening, cut at the episode end; never opening fails as never_opened', early failure: ends at that frame;
+        a non-finite row stays in the denominator as a failure and each cell reports a 'non-finite rows' column, models on the table: fixed-width
+        and the six DP versions}
+  not_varied:
+  - {what: robot and gripper, value_and_why: 'UR7e + 2F-140 stock pads, one embodiment: the scored force is defined on these
+      pad shapes'}
+  - {what: scene, value_and_why: plate_cell_v1 only}
+  - {what: object position and yaw, value_and_why: 'pick point (0.55, -0.03) +- 1 cm, yaw 90 +- 5 deg; the arm plan follows
+      the settled centre, so only the yaw jitter changes the pad-face angle; large grasp-geometry changes are the GA-S cell'}
+  - {what: camera intrinsics and resolution, value_and_why: '320 x 320, fov 45 and 70 deg, as the generator renders'}
+  - {what: arm path and speed, value_and_why: 'the waypoints and frames of the scene: the fixed path is the task definition'}
+  - {what: mass and friction, value_and_why: 'the card''s density and mu: mu moves the scored force strongly (-32 % pad force
+      at mu 0.25 against 0.5)'}
+  - {what: distractors, value_and_why: 'none: one object to grasp; the board and the knife beside the plate are the same in
+      every row'}
+  - {what: 'light intensity, colour and camera sweeps', value_and_why: only the per-row light direction and swing change}
+  frozen_file: null
+  build_command: null
+  time_cap_s: 14.5
+  ga_s_settings:
+  - index: 0
+    values: {lateral_offset_m: -0.015, approach_yaw_deg: -30.0, pad_clearance_m: 0.003}
+  - index: 1
+    values: {lateral_offset_m: -0.015, approach_yaw_deg: 30.0, pad_clearance_m: 0.009}
+  - index: 2
+    values: {lateral_offset_m: 0.015, approach_yaw_deg: -30.0, pad_clearance_m: 0.009}
+  - index: 3
+    values: {lateral_offset_m: 0.015, approach_yaw_deg: 30.0, pad_clearance_m: 0.003}
+  - index: 4
+    values: {lateral_offset_m: -0.015, approach_yaw_deg: -30.0, pad_clearance_m: 0.009}
+  - index: 5
+    values: {lateral_offset_m: -0.015, approach_yaw_deg: 30.0, pad_clearance_m: 0.003}
+  - index: 6
+    values: {lateral_offset_m: 0.015, approach_yaw_deg: -30.0, pad_clearance_m: 0.003}
+  - index: 7
+    values: {lateral_offset_m: 0.015, approach_yaw_deg: 30.0, pad_clearance_m: 0.009}

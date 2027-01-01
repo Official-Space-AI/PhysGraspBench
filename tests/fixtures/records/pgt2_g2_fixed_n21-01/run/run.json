@@ -1,0 +1,725 @@
+{
+ "status": "finished",
+ "evaluation_signature": "821c4ec53bcb818f05e169a698ae7e4cc7b178e6daeb0f94a6878d86631c5618",
+ "settings": {
+  "engine": {
+   "newton": "1.8.0",
+   "warp": "1.19.0"
+  },
+  "solver": {
+   "name": "VBD",
+   "iterations": 800,
+   "fps": 60,
+   "substeps": 10,
+   "friction_epsilon_m_s": 0.001,
+   "fast_math": true,
+   "rigid_compliant_alm": true,
+   "log_barrier": false,
+   "dat": false,
+   "full_surface_contact": false,
+   "self_contact": false
+  },
+  "contact": {
+   "ke_n_per_m": 100000.0,
+   "kd": 0.0,
+   "mu": 0.5,
+   "soft_contact_gap_m": 0.01,
+   "on": "model and every shape"
+  },
+  "gripper": {
+   "model": "kinematic_pads_and_links_2f140_urdf_chain",
+   "constants_sha256": "19b4b3b3f63a73ffbe1fa158acc7245e0297fb29aab1e2ad93c55acaf8412f01",
+   "link_mesh_sha256": {
+    "robotiq_2f140/robotiq_arg2f_140_inner_finger.stl": "043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed",
+    "robotiq_2f140/robotiq_arg2f_140_inner_knuckle.stl": "d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c",
+    "robotiq_2f140/robotiq_arg2f_140_outer_finger.stl": "bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0",
+    "robotiq_2f140/robotiq_arg2f_140_outer_knuckle.stl": "37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777",
+    "robotiq_2f140/robotiq_arg2f_base_link.stl": "111e37f13a664989dd54226f80f521b32ea0b71c975282a16696b14be7cc9249"
+   },
+   "jaw_speed_cap_m_per_s": 0.1,
+   "width_range_m": [
+    0.0,
+    0.12853462668069074
+   ],
+   "initial_width_m": 0.04903002941154103,
+   "pad_clearance_m": 0.003
+  },
+  "control": {
+   "policy_hz": 30,
+   "hold": "last command until the next policy step",
+   "touch": null
+  },
+  "settle": {
+   "frames": 240,
+   "arm": "row start TCP",
+   "jaw": "start width, still"
+  },
+  "cell": {
+   "name": "plate_cell_v1",
+   "pieces_sha256": "b584baa7fbf577d6fbf9f230944d01f9a33449b7093ffc564b3fd07858675463",
+   "colliding_groups": [
+    "plate",
+    "table",
+    "photo_box_floor"
+   ],
+   "rim_segments": 32
+  },
+  "arm_plan_hash": "da85e1af9eacfaf94478e4957d8d202b9689ac3c623b47d23a1b2d1149cfeea6",
+  "object": {
+   "card": "tofu_g2",
+   "card_sha256": "bce5898efc76ecd71a8758523b37a448a99ad5ab22bd138df0edbbe47ad5aa65",
+   "mesh_sha256": "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb",
+   "rest_mesh_sha256": "a1c70e841ed81a7e0cfec379b32060e9c1a917425fa2404e1194fc5503bf5d73",
+   "E_pa": 28740.185659311497,
+   "nu": 0.45,
+   "density_kg_m3": 1140.0,
+   "k_damp": 2.0,
+   "particle_radius_m": 0.0005980580141146442,
+   "rot_quat_xyzw": [
+    0.0,
+    0.0,
+    0.04003571821919499,
+    0.9991982492311889
+   ],
+   "placement_yaw_deg": 4.588981839606444,
+   "placement": "row pick point, resting on the plate",
+   "row_sha256": "1c1d16171494502e749ca20075aecb5ef58e1cefea96480d6eb313b5ab66c117",
+   "axis_scale": {
+    "x": 0.9977530013907295,
+    "y": 1.034006028698352,
+    "z": 1.0016864101086995
+   },
+   "E_scale": 1.0644513207152406,
+   "placement_xy_m": [
+    -0.0022449381851426574,
+    0.004475622896917373
+   ]
+  },
+  "fields": {
+   "pad_threshold_n": 0.1,
+   "closing_axis": "inner face normal of each pad (D1)",
+   "compressive_part": "clamp the net force (D2 option 1)"
+  },
+  "run": {
+   "manifest_sha256": "6ea219c70b5a49bbc9fb5ed27998509b1e82d0113b29a2f0f91c409d79bd2642",
+   "track": "standard",
+   "reads_limit": false,
+   "chunk": {
+    "predict": 1,
+    "execute": 1
+   },
+   "limit": {
+    "task_id": "PG-T2",
+    "limit_n": 1.6,
+    "limits_version": "20261208_b3",
+    "limits_sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+    "scoring_rule": "nominal"
+   }
+  },
+  "arm_joints_sha256": "3a516e2fde3bfbc08ff0b44d73a0f1b13a57f71e24fae93225404d3a93d05cbb",
+  "arm_drawn": [
+   "base_link_inertia",
+   "shoulder_link",
+   "upper_arm_link",
+   "forearm_link",
+   "wrist_1_link",
+   "wrist_2_link",
+   "wrist_3_link"
+  ],
+  "n21": {
+   "task": "PG-T2",
+   "baseline": "n21-fixed-width",
+   "v_slow_m_s": 0.005,
+   "public_width_m": 0.0184,
+   "fast_margin_m": 0.005,
+   "width_factor": 0.95
+  },
+  "n21_start": {
+   "set_sha256": "89e084e800012d336e1d8b26256145b6d7efe016b26493db9ce939d76dde644b",
+   "row": {
+    "E_scale": 1.0644513207152406,
+    "approach_yaw_deg": 0.0,
+    "axis_scale": {
+     "x": 0.9977530013907295,
+     "y": 1.034006028698352,
+     "z": 1.0016864101086995
+    },
+    "front_camera": {
+     "azimuth_rad": -0.01387109124516377,
+     "elevation_deg": 34.180728062410985,
+     "standoff_m": 0.48764978969000067
+    },
+    "lateral_offset_m": 0.0001517088542478966,
+    "light": {
+     "azimuth_rad": 2.6354882785721223,
+     "elevation_deg": 56.34112003580424
+    },
+    "mesh_id": "tofu_piece",
+    "mesh_sha256": "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb",
+    "noise_seed": 3354883271,
+    "pad_clearance_m": 0.003,
+    "pick_xy_jitter_m": [
+     0.004475622896917373,
+     0.0022449381851426574
+    ],
+    "rest_mesh_sha256": "a1c70e841ed81a7e0cfec379b32060e9c1a917425fa2404e1194fc5503bf5d73",
+    "row_id": "n21-01",
+    "seed": 21000,
+    "start_pose": {
+     "base_radius_m": 0.4835251948891719,
+     "height_m": 0.3149409527852632,
+     "pan_offset_rad": 1.2106814356496107,
+     "pan_sign": 1,
+     "yaw_offset_rad": 1.4591778727922233
+    },
+    "start_width_m": 0.04903002941154103,
+    "touch_seed": 2738743494,
+    "width_across_m": 0.019030029411541034,
+    "yaw_jitter_deg": 4.588981839606444
+   }
+  }
+ },
+ "draft_values": {
+  "policy_hz": {
+   "value": 30,
+   "source": "design draft 4-2, proposal"
+  },
+  "jaw_speed_cap_m_per_s": {
+   "value": 0.1,
+   "source": "design draft 4-2, proposal"
+  },
+  "jaw_width_range_m": {
+   "value": "URDF stroke",
+   "source": "design draft 4-2 says 0 to 0.140 m; the URDF pads open to WIDTH_OPEN_M"
+  }
+ },
+ "start_state": {
+  "mode_requested": "auto",
+  "row": "n21-01",
+  "key_sha256": "ab038ac4b9d1abc412fdb16301e6cb9e495e02e0bbc7b992482d229d96f30cd6",
+  "mode": "settle",
+  "meta": {
+   "frames_substeps": 2400,
+   "wall_s": 260.14251746912487,
+   "plate_normal_force_mean_last_0p1s_n": 0.13470261693000793,
+   "plate_normal_force_min_max_last_0p1s_n": [
+    0.1346517950296402,
+    0.13475072383880615
+   ],
+   "weight_n": 0.13469740277045844,
+   "plate_over_weight_last_0p1s": 1.0000387101714083,
+   "com_speed_last_0p1s_mm_s": 6.52341438742443e-05,
+   "com_m": [
+    -0.002244524657726288,
+    0.004476689267903566,
+    0.013681878335773945
+   ],
+   "min_z_m": 0.0005980185815133154,
+   "gate": {
+    "support_force_within_5pct": true,
+    "com_speed_below_1mm_s": true
+   }
+  },
+  "saved": true
+ },
+ "manifest": {
+  "policy": "TwoSpeedFixedWidth",
+  "code_commit": "a5983be",
+  "checkpoint_sha256": "48778ca16ce92e99ca3751306271f4766a0d25698c1f0215ce3ad3fdedea7776",
+  "inputs": [
+   "sim_time_s",
+   "robot.gripper_width_m"
+  ],
+  "reads_limit": false,
+  "track": "standard",
+  "normalization": null,
+  "seed": 0,
+  "chunk": {
+   "predict": 1,
+   "execute": 1
+  }
+ },
+ "limit": {
+  "task_id": "PG-T2",
+  "limit_n": 1.6,
+  "limits_version": "20261208_b3",
+  "limits_sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+  "scoring_rule": "nominal"
+ },
+ "arm_joints": {
+  "source": "frozen",
+  "file": "arm_joints.json",
+  "arm_plan_sha256": "3a516e2fde3bfbc08ff0b44d73a0f1b13a57f71e24fae93225404d3a93d05cbb",
+  "ik": "closed-form UR (Hawkins 2013), elbow-up, nearest to the previous frame",
+  "urdf_sha256": "42e2f620b85eb029b1a459e471c6f586eb39378aad45d63ad07791d149ba1bbb",
+  "fps": 60,
+  "gates": {
+   "clearance_min_m": 0.10369375,
+   "elbow_up_margin_min_m": 0.279041671,
+   "max_joint_speed_joint": "shoulder_pan_joint",
+   "max_joint_speed_rad_s": 1.376032293
+  }
+ },
+ "chunks": {
+  "execute": 1,
+  "asked_at_steps": 345,
+  "first_steps": [
+   90,
+   91,
+   92,
+   93
+  ]
+ },
+ "prototype": {
+  "policy": "TwoSpeedFixedWidth",
+  "policy_args": {
+   "final_width_m": 0.01748,
+   "public_width_m": 0.0184,
+   "v_slow_m_s": 0.005,
+   "policy_hz": 30.0,
+   "margin_m": 0.005,
+   "command_m": 0.017400000000000037,
+   "target_n": null,
+   "open_phase": "release",
+   "open_width_m": 0.04903002941154103,
+   "open_at_s": 12.5,
+   "mode": "open",
+   "hold_width_m": 0.01748,
+   "stop_t_s": null,
+   "stop_touch_n": null,
+   "slow_from_t_s": 3.266666666666667
+  },
+  "arm_plan": {
+   "name": "full_path_pgt2_carry_10cm",
+   "grasp_p_m": [
+    -0.002396647039390554,
+    0.004475622896917373,
+    0.23817069974855493
+   ],
+   "grasp_q_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ],
+   "segments": [
+    {
+     "phase": "search",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      -0.4710402512202736,
+      -0.36170547127986874,
+      0.14777025303670827
+     ]
+    },
+    {
+     "phase": "search",
+     "duration_s": 1.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.165
+     ]
+    },
+    {
+     "phase": "approach",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "descend",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "phase": "close",
+     "duration_s": 2.0,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "phase": "lift",
+     "duration_s": 1.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "hold",
+     "duration_s": 2.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "carry",
+     "duration_s": 2.5,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    },
+    {
+     "phase": "place",
+     "duration_s": 1.0,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.001
+     ]
+    },
+    {
+     "phase": "release",
+     "duration_s": 0.75,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.001
+     ]
+    },
+    {
+     "phase": "retreat",
+     "duration_s": 0.75,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    },
+    {
+     "phase": "rest",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    }
+   ],
+   "profile": "smoothstep",
+   "policy_start_phase": "close",
+   "start_offset_m": [
+    -0.4710402512202736,
+    -0.36170547127986874,
+    0.14777025303670827
+   ],
+   "start_yaw_rad": 1.4591778727922233
+  },
+  "object_pos_m": [
+   -0.0022449381851426574,
+   0.004475622896917373,
+   0.013770234680672433
+  ],
+  "object_extent_m": [
+   0.025499249377109266,
+   0.020868745822014964,
+   0.026344353333115578
+  ],
+  "object_mass_kg": 0.013730622096886691,
+  "particles": 1046,
+  "tets": 4947,
+  "card_file": "tofu_g2.toml",
+  "card_status": "literature-provisional",
+  "card_regime": "whole-part-literature-provisional",
+  "gripper_constants": {
+   "urdf_path": "assets/robots/ur7e_2f140/ur7e_2f140.urdf",
+   "finger_joint_xyz": [
+    0.0,
+    -0.030601,
+    0.054905
+   ],
+   "finger_joint_roll": 2.2957963267948966,
+   "finger_joint_limits_rad": [
+    0.0,
+    0.7
+   ],
+   "outer_finger_xyz": [
+    0.0,
+    0.01821998610742,
+    0.0260018192872234
+   ],
+   "inner_finger_joint_xyz": [
+    0.0,
+    0.0817554015893473,
+    -0.0282203446692936
+   ],
+   "inner_finger_joint_roll": -0.725,
+   "pad_xyz": [
+    0.0,
+    0.0457554015893473,
+    -0.0272203446692936
+   ],
+   "pad_box_size_m": [
+    0.03,
+    0.07,
+    0.0075
+   ],
+   "inner_knuckle_xyz": [
+    0.0,
+    -0.0127,
+    0.06142
+   ],
+   "inner_knuckle_roll": 2.2957963267948966,
+   "finger_links": [
+    "robotiq_arg2f_base_link",
+    "left_outer_knuckle",
+    "left_outer_finger",
+    "left_inner_knuckle",
+    "left_inner_finger",
+    "right_outer_knuckle",
+    "right_outer_finger",
+    "right_inner_knuckle",
+    "right_inner_finger"
+   ],
+   "sha256": "19b4b3b3f63a73ffbe1fa158acc7245e0297fb29aab1e2ad93c55acaf8412f01"
+  },
+  "width_open_m": 0.12853462668069074,
+  "policy_steps": 435,
+  "substeps": 8700
+ },
+ "device": {
+  "name": "cuda:0",
+  "gpu": "NVIDIA H200",
+  "cuda_visible_devices": "0"
+ },
+ "timing": {
+  "build_s": 1.0171134299598634,
+  "graph": true,
+  "graph_error": null,
+  "capture_s": 2.0030128839425743,
+  "settle_wall_s": 260.14251746912487,
+  "loop_wall_s": 958.8540601979475,
+  "sim_s": 14.500000000000002,
+  "wall_s_per_sim_s": 66.1278662205481,
+  "total_wall_s": 1224.0996135990135,
+  "touch_readback": false,
+  "note": "loop_wall_s covers the episode's substep loop and the record read-back, not model build, graph capture or the settle",
+  "loop_start_unix": 1796775072.8250458,
+  "loop_end_unix": 1796776031.6791065,
+  "cameras": true,
+  "wall_s_per_sim_s_excl_png": 66.11938632454658,
+  "barrier": null,
+  "memory": {
+   "pid": 8729,
+   "mempool_used_mem_current_bytes": 76237923,
+   "mempool_used_mem_high_bytes": 76238946,
+   "device_free_bytes": 149102395392,
+   "device_total_bytes": 150109880320
+  }
+ },
+ "cameras": {
+  "sensor": "newton.sensors.SensorCamera (Newton 1.8.0 ray tracer)",
+  "rays_per_pixel": 9,
+  "anti_aliasing": "SSAA",
+  "shadows": true,
+  "textures": false,
+  "cameras": [
+   {
+    "name": "rgb.front",
+    "width": 320,
+    "height": 320,
+    "fov_deg": 45.0,
+    "azimuth_deg": 79.20524501441125,
+    "elevation_deg": 34.180728062410985,
+    "standoff_m": 0.48764978969000067,
+    "aim_height_m": 0.091
+   },
+   {
+    "name": "rgb.wrist",
+    "width": 320,
+    "height": 320,
+    "fov_deg": 70.0,
+    "offset_m": [
+     0.075,
+     0.0,
+     0.0
+    ],
+    "rot_quat_xyzw": [
+     0.7010574,
+     0.7010574,
+     0.092296,
+     0.092296
+    ]
+   }
+  ],
+  "front_pos_m": [
+   -0.3962791204250559,
+   0.12555668923336732,
+   0.3649641633716685
+  ],
+  "front_quat_xyzw": [
+   0.29838093359958906,
+   -0.36064697882222946,
+   -0.6808666924724941,
+   0.5633144079572279
+  ],
+  "front_target_m": [
+   0.0,
+   0.05,
+   0.091
+  ],
+  "light_direction": [
+   -0.26868445073158953,
+   -0.48476657604319173,
+   -0.8323521085973318
+  ],
+  "drawn": "plate cell (plain colours), object surface triangles, two pad boxes, 2F-140 links, UR7e arm from the joint plan",
+  "rig_build_s": 0.044288547011092305,
+  "first_render_s": 0.0746929170563817,
+  "png_write_s": 0.1229584920220077,
+  "frames_saved": [
+   "rgb_front_step0000_t00.000s_search.png",
+   "rgb_wrist_step0000_t00.000s_search.png",
+   "rgb_front_step0150_t05.000s_lift.png",
+   "rgb_wrist_step0150_t05.000s_lift.png",
+   "rgb_front_step0300_t10.000s_carry.png",
+   "rgb_wrist_step0300_t10.000s_carry.png",
+   "rgb_front_step0434_t14.467s_rest.png",
+   "rgb_wrist_step0434_t14.467s_rest.png"
+  ],
+  "renders_per_camera": 436,
+  "video": {
+   "settings": {
+    "codec": "av1",
+    "pix_fmt": "yuv420p",
+    "encoder": "libsvtav1",
+    "crf": 30,
+    "gop": 2,
+    "preset": 8
+   },
+   "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "fps": 30,
+   "n_frames": 435,
+   "image_size": {
+    "height": 320,
+    "width": 320
+   },
+   "frame_time": "video frame i is the state at the end of policy step i, t = (i + 1) / fps: the first frame is the first positive step of the format 2.0 grid, the start state is not a frame; the images are the policy's, with the row's sensor noise",
+   "files": {
+    "rgb.front": {
+     "path": "videos/front.mp4",
+     "sha256": "d0a1ce3884ea512088ae06cb46bdfa14ba25dcb243c5baa7633732ca514f0a61",
+     "bytes": 605888,
+     "probe": {
+      "video_streams": 1,
+      "codec_name": "av1",
+      "width": 320,
+      "height": 320,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "nb_read_packets": "435"
+     }
+    },
+    "rgb.wrist": {
+     "path": "videos/wrist.mp4",
+     "sha256": "f98abc7749e9a905d80cfc7e568de98dfb55635253b2ce2b9c4f937521277bf3",
+     "bytes": 678188,
+     "probe": {
+      "video_streams": 1,
+      "codec_name": "av1",
+      "width": 320,
+      "height": 320,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "nb_read_packets": "435"
+     }
+    }
+   },
+   "cameras_file": {
+    "path": "videos/cameras.json",
+    "sha256": "fe3423ed4eeca47268e2fe912049d86a6497bc490711c881a8253a61682f48a5"
+   },
+   "close_s": 0.7713387871626765
+  },
+  "render_gpu_ms_two_cameras_mean": 4.641115740523941,
+  "render_gpu_ms_two_cameras_p50": 4.087584018707275,
+  "render_gpu_ms_two_cameras_p95": 5.093052816390991,
+  "render_gpu_ms_two_cameras_max": 195.13226318359375,
+  "render_gpu_s_total": 2.0188853471279145
+ },
+ "result": {
+  "weight_n": 0.13469740277045844,
+  "first_contact_s": 3.705,
+  "first_contact_width_m": 0.021066667135473924,
+  "first_contact_substep_F_n": [
+   0.048853688124787284,
+   0.11910379004050115
+  ],
+  "first_contact_next_substep_F_n": [
+   0.04512839034516854,
+   0.04948334063837787
+  ],
+  "F_jaw_max_n": 12.582881850308391,
+  "F_jaw_max_s": 12.521666666666668,
+  "F_jaw_max_excl_first_contact_substep_n": 12.582881850308391,
+  "F_jaw_max_excl_first_contact_substep_s": 12.521666666666668,
+  "F_interval_mean_max_n": 4.387143887312243,
+  "plate_over_weight_wait": null,
+  "lift_m": 0.16999999999999998,
+  "object_min_z_end_of_hold_m": 0.16919514536857605,
+  "object_com_rise_m": 0.169809284619987,
+  "plate_normal_force_last_0p1s_of_hold_max_n": 0.0,
+  "lifted": true,
+  "F_L_hold_mean_n": 2.834064812471104,
+  "F_R_hold_mean_n": 2.83264474314239,
+  "F_hold_substep_mean_n": [
+   2.835403017148498,
+   2.833130579820032
+  ],
+  "F_hold_end_n": [
+   2.8015351272698985,
+   2.800978419901026
+  ],
+  "carry_tool_disp_m": 0.1,
+  "carry_object_disp_m": 0.0999947334639728,
+  "carry_min_z_m": 0.1690721958875656,
+  "carry_plate_force_max_n": 0.0,
+  "F_carry_max_n": 2.956040157211545,
+  "F_carry_min_n": [
+   2.765942093861074,
+   2.764695404206387
+  ],
+  "carry_end_pads_in_contact": [
+   true,
+   true
+  ],
+  "dropped_before_place": false,
+  "held_through_carry": true,
+  "place_end_min_z_m": 0.0005978229455649853,
+  "place_end_object_disp_m": 0.1000015758909285,
+  "place_end_F_n": [
+   2.9827542341029587,
+   2.9916882581052686
+  ],
+  "rest_plate_over_weight": 0.9999873206400067,
+  "rest_com_speed_mm_s": 0.00013455898068022969,
+  "rest_object_disp_m": 0.09788444126024842,
+  "rest_min_z_m": 0.0005980186397209764,
+  "rest_pad_contact": false,
+  "placed": true,
+  "soft_contact_count_max": 1675,
+  "soft_contact_max": 13598,
+  "outward_records_max": [
+   3,
+   2
+  ],
+  "clamp_net_vs_per_record_max_diff_n": 0.06863950589998824,
+  "width_across_m": 0.019030029411541034
+ }
+}

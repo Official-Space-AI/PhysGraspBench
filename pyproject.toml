@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spaceai-benchmark"
+version = "1.0.0"
+description = "PhysGraspBench, the grasp benchmark of SpaceAI on public Newton 1.8.0"
+readme = "README.md"
+authors = [{ name = "SpaceAI" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pyyaml>=6", "tomli>=2; python_version < '3.11'"]
+
+[project.urls]
+Repository = "https://github.com/Official-Space-AI/PhysGraspBench"
+Data = "https://huggingface.co/datasets/Official-Space-AI/PhysGraspBench"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyarrow>=14"]
+records = ["pyarrow>=14"]
+sim = ["newton==1.8.0", "warp-lang==1.19.0"]
+# The DP baselines (dp/policy.py, dp/convert.py, dp/lerobot_train.py); LeRobot 0.7.0 needs Python 3.12.
+dp = ["lerobot[diffusion,training]==0.7.0; python_version >= '3.12'"]
+# Fine-tuning SmolVLA on the released demonstrations (README, runner/lerobot_policy.py).
+smolvla = ["lerobot[smolvla,training]==0.7.0; python_version >= '3.12'"]
+# The download command (download.py).
+data = ["huggingface-hub>=0.34", "pyarrow>=14"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spaceai_benchmark = ["data/meshes/*.npz", "data/meshes/*.json", "data/config/*.toml", "data/n21/*.json", "data/n21/*.jsonl",
+                     "data/robot/*/*.stl", "data/robot/*/LICENSE",
+                     "data/cards/*.toml", "data/tofu_look/*.npz", "data/release/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

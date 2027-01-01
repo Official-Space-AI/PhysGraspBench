@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite this software."
+title: "PhysGraspBench"
+type: software
+version: "1.0.0"
+date-released: "2027-01-01"
+authors:
+  - name: "SpaceAI"
+repository-code: "https://github.com/Official-Space-AI/PhysGraspBench"
+license: Apache-2.0

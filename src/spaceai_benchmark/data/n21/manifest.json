@@ -1,0 +1,20 @@
+{
+  "schema": "n21-development-starts-v1",
+  "rng": "numpy.PCG64",
+  "seed_range": [
+    21000,
+    21009
+  ],
+  "scope": "N21 development, shared across PG-T2/PG-T3, tofu G1/G2/G3 and both baselines",
+  "revision": "start pan on the +y side only, so every row passes the arm plan gate; arm plan gates rounded to 9 decimals, so the file reproduces on every machine",
+  "start_conditions": {
+    "file": "start_conditions.jsonl",
+    "sha256": "89e084e800012d336e1d8b26256145b6d7efe016b26493db9ce939d76dde644b",
+    "rows": 10
+  },
+  "arm_plans": {
+    "file": "arm_plans.jsonl",
+    "sha256": "68ec89b5087af39cc99b2a19805351cab530ca3ac6376df8a324074d9b20fc17",
+    "rows": 20
+  }
+}

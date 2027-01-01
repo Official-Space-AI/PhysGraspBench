@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 SpaceAI
+# SPDX-License-Identifier: Apache-2.0
+#
+# Material/asset card: Tofu, one cut piece. `python -m spaceai_benchmark.freeze cards` writes the grade cards from it
+# (frozen/cards/tofu_g1.toml to tofu_g3.toml), which differ from it in the name and [material].E alone.
+# E of the grades is set by the benchmark (docs/eval_protocol.md section 13). Density and nu come from the literature, as each
+# line says; friction is set by the benchmark.
+# Tables the runner does not read are documentation.
+name = "tofu"
+
+[material]
+E = 10000.0    # [Pa] a grade card gives its own value here
+nu = 0.45    # [-] LITERATURE: Pattison 2015 (VBD needs < 0.5)
+density = 1140.0    # [kg/m3] LITERATURE: Korean tofu 1.14 +- 0.05 g/cm3 by water displacement (Li Y. et al. 2005)
+k_damp = 2.0    # [-] tet damping
+regime = "whole-part-set-by-the-benchmark"
+label_law = "stable_neo_hookean"
+provenance = "set-by-the-benchmark"
+density_provenance = "literature-li2005-korean-tofu"
+
+[material_vbd]
+fitted = false
+reason = "[material].E runs directly on Newton VBD"
+
+[contact]
+particle_radius = 0.0005980580141146442    # [m]
+provenance = "derived-0.20x-median-boundary-edge"
+
+[sim]
+fps = 60
+substeps = 10
+vbd_iterations = 800    # not used: the benchmark's solver settings are in protocol.py
+
+[grasp]
+gravity_z = -9.81
+soft_contact_ke = 1000.0    # not used: the runner takes the protocol's contact stiffness
+soft_contact_kd = 0.2
+soft_contact_mu = 0.5    # [-] set by the benchmark
+contact_margin = 0.01
+contact_provenance = "set-by-the-benchmark"
+
+[geometry]
+kind = "tet_mesh"
+asset_npz = "../meshes/tofu_piece.npz"
+rot_quat = [0.0, 0.0, 0.0, 1.0]    # xyzw; as meshed
+bbox_min_m = [-0.01205500029027462, -0.009202088229358196, -0.013150000013411045]
+bbox_max_m = [0.01205500029027462, 0.009202088229358196, 0.013150000013411045]
+
+[provisional]
+status = "set-by-the-benchmark"
+nu_source = "Pattison A.J. et al. 2015, IEEE Trans Biomed Eng 62:443-449, doi:10.1109/TBME.2014.2357771"
+friction_source = "set by the benchmark"
+density_source = "Li Y., Guntur S.R.A.R., Choi M.J., Paeng D.-G. 2005, J Acoust Soc Korea 24(4E):132-138, section 2.5 and Table 1"
+mesh_source = "box 24.11 x 18.38 x 26.3 mm: width and depth of a cut piece, height from its weight"
+mesh_sha256 = "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb"
+mesh_nodes = 1046
+mesh_tets = 4947
+mesh_volume_cm3 = 11.655
+model = "Elastic, without fracture or water loss"

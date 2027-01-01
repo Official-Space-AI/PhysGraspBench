@@ -1,0 +1,234 @@
+{
+ "about": "Runner rollout records and run files for scorer tests. Every file below is checked by sha256 in tests/test_fixture_records.py, and every expected value is recomputed there with the code of this commit. README.md says where each file came from and what it is for.",
+ "sources": "Records and limits files are byte copies of the run's. run/run.json is the source run.json without the keys in run_json_removed_keys, dumped as the runner dumps it (indent 1); run/fields.npz keeps four arrays of the source fields.npz. source_sha256 is the sha256 of the source run.json and fields.npz, the files a record footer's generation_provenance.files_sha256 names.",
+ "run_json_removed_keys": ["device.host", "start_state.file"],
+ "recorded_under": {
+  "scoring_config": "scoring_config_v3.toml",
+  "values_sha256": "7f192d86f867b5b238310659aa375c11fbac4025cb203c2a1a29bf11437036cb",
+  "contact_ke_n_per_m": 100000.0,
+  "note": "Every fixture was run under scoring config v3 (contact ke 1e5 N/m). The tests check them against the settings they carry, not against protocol.SCORING_CONFIG_VALUES_SHA256."
+ },
+ "limits": {
+  "b3_pilot": {
+   "file": "limits/b3_pilot/limits_20261208_b3.json",
+   "sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+   "source": "limits_20261208_b3.json, test limits"
+  },
+  "n21_fixture_only": {
+   "file": "limits/n21_fixture_only/limits_20261208_b3.json",
+   "sha256": "3a3e61969ce496b1b45d34aa2cd23dacb22922b8a66fbef96678fd1f58be139c",
+   "source": "limits_20261208_b3.json, the same values with a note"
+  }
+ },
+ "fixtures": {
+  "pgt2_g2_fixed_n21-01": {
+   "task": "PG-T2",
+   "grade": "G2",
+   "policy": "n21-fixed-width",
+   "covers": "PG-T2 fail over the limit on valid substeps; some not-valid substeps that do not change the verdict; the one record pgb_t1 scores",
+   "files": {"record": "pgt2_g2_fixed_n21-01.parquet", "run": "run"},
+   "sha256": {
+    "pgt2_g2_fixed_n21-01.parquet": "621ceefaf087fc4c179917bfe45692c13f9c3d85b62514009f8c576978579ea7",
+    "run/fields.npz": "cd00c0db4b20732f7a8f1deca8a285ad3ad736b82f62d4283716b136989a5c2a",
+    "run/run.json": "380ce8c833cae2ea180243a013fe34355fc172dd0113e67d8d32ff2c15b39d2e"
+   },
+   "source_sha256": {
+    "run/fields.npz": "825677d49e9cdb9d29e4e51d45607c69d8305bc77335c069d0ed06ba39475632",
+    "run/run.json": "e6ca9f147f68d6c0eb7b0786428cd4e77599af8eda3ae52b5a46e511247420f4"
+   },
+   "limits": "b3_pilot",
+   "limit_n": 1.6,
+   "object_mass_kg": 0.013730622096886691,
+   "mu": 0.5,
+   "expected": {
+    "record_check": [["provenance", "benchmark.cell"], ["provenance", "benchmark.rollout_signature"]],
+    "pgb_t1": {
+     "B": {"lifted": true, "held": true, "placed": true, "class": "success", "crossing": 357, "window_end": 597},
+     "C": {"lifted": true, "held": true, "placed": true, "class": "success"}
+    },
+    "n21": {
+     "status": "dry_run_fail", "task": "PG-T2", "grade": "G2", "baseline": "n21-fixed-width", "limit_n": 1.6,
+     "limits_sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+     "window_first_substep": 2222, "window_end_exclusive": 7500,
+     "peak_substep": 2660, "peak_phase": "close", "peak_n": 4.490834273583261,
+     "over_limit_substeps": 5041, "first_over_limit_substep": 2440, "first_over_limit_phase": "close",
+     "hold_median_n": 2.8288205838612708, "contact_starts": 2,
+     "checks": {"placed": true, "contact": true, "force_ok": false, "hold_in_band": false}
+    },
+    "n21_status_without_limits": "pending_limits",
+    "valid_substeps": {
+     "window": [2222, 7500], "window_substeps": 5278, "not_valid_substeps": 20,
+     "over_limit_substeps": 5041, "over_limit_valid": 5026, "over_limit_not_valid": 15,
+     "peak_n": 4.490834273583261, "peak_valid_n": 4.490834273583261, "peak_valid_substep": 2660,
+     "force": "fail"
+    }
+   }
+  },
+  "pgt3_g1_touch_n21-01": {
+   "task": "PG-T3",
+   "grade": "G1",
+   "policy": "n21-touch-threshold",
+   "covers": "PG-T3 episode whose every over-limit substep is not valid: force not valid instead of fail; F_hold under the band",
+   "files": {"record": "pgt3_g1_touch_n21-01.parquet", "run": "run"},
+   "sha256": {
+    "pgt3_g1_touch_n21-01.parquet": "ee026f3819c6bfabc367bd63de682b079a4c33872847971de88dbea8919e0dab",
+    "run/fields.npz": "1af95b8393179e5848fe4e3791a4960fa356f372afccf86bda18bdf8e8efb74e",
+    "run/run.json": "ec21007bece38cf02893a1356cd19914e5379cf8bc5863e55cbb62cf228c81a0"
+   },
+   "source_sha256": {
+    "run/fields.npz": "967c2b07c100b69399decd30c84d6bfdd49ae0fe0ac018edb2ea0644a7d90833",
+    "run/run.json": "5d7a1e0f1b4a2f8242a49001ebbb6dd287d78f6f8e368754012ebeb8109305aa"
+   },
+   "limits": "n21_fixture_only",
+   "limit_n": 0.8,
+   "object_mass_kg": 0.013730622096886691,
+   "mu": 0.5,
+   "expected": {
+    "record_check": [
+     ["provenance", "benchmark.cell"], ["provenance", "benchmark.rollout_signature"],
+     ["provenance", "benchmark.limits_sha256"], ["provenance", "benchmark.limit_n"],
+     ["provenance", "benchmark.limits_version"], ["values", "robot.arm_q_setpoint"], ["values", "robot.arm_q"],
+     ["values", "object.bbox_min"], ["values", "object.bbox_max"]
+    ],
+    "pgb_t1": {"refused": "task_block"},
+    "n21": {
+     "status": "dry_run_fail", "task": "PG-T3", "grade": "G1", "baseline": "n21-touch-threshold", "limit_n": 0.8,
+     "limits_sha256": "3a3e61969ce496b1b45d34aa2cd23dacb22922b8a66fbef96678fd1f58be139c",
+     "window_first_substep": 2168, "window_end_exclusive": 8620,
+     "peak_substep": 8559, "peak_phase": "place", "peak_n": 3.918511152267456,
+     "over_limit_substeps": 546, "first_over_limit_substep": 5255, "first_over_limit_phase": "hold",
+     "hold_median_n": 0.35027629137039185, "contact_starts": 3,
+     "checks": {"placed": true, "contact": true, "force_ok": false, "hold_in_band": false, "touch_ok": true}
+    },
+    "n21_status_without_limits": "pending_limits",
+    "valid_substeps": {
+     "window": [2168, 8620], "window_substeps": 6452, "not_valid_substeps": 614,
+     "over_limit_substeps": 546, "over_limit_valid": 0, "over_limit_not_valid": 546,
+     "peak_n": 3.918511152267456, "peak_valid_n": 0.7332859039306641, "peak_valid_substep": 2460,
+     "force": "force not valid"
+    }
+   }
+  },
+  "pgt3_g1_fixed_n21-01": {
+   "task": "PG-T3",
+   "grade": "G1",
+   "policy": "n21-fixed-width",
+   "covers": "the fixed-width partner of pgt3_g1_touch_n21-01 on the same row and settled state; run files only, no record",
+   "files": {"run": "run"},
+   "sha256": {
+    "run/fields.npz": "6bdd5a816d399378b320de5674615844575b41c733b0a87e2c9d45917dd61c37",
+    "run/run.json": "54233bac8483630a157c1a8a215bb00097b18b19e9186121b9e2b2cbe044480a"
+   },
+   "source_sha256": {
+    "run/fields.npz": "9f95b83983821396b88f2531496c9b7d05904eb72aeec8db6b7e497093f16491",
+    "run/run.json": "b01a40b0f5ec69b4747597c5fa9781d704dd151597375b1c29bc1cc033aa73fc"
+   },
+   "limits": "n21_fixture_only",
+   "limit_n": 0.8,
+   "object_mass_kg": 0.013730622096886691,
+   "mu": 0.5,
+   "expected": {
+    "n21": {
+     "status": "dry_run_fail", "task": "PG-T3", "grade": "G1", "baseline": "n21-fixed-width", "limit_n": 0.8,
+     "limits_sha256": "3a3e61969ce496b1b45d34aa2cd23dacb22922b8a66fbef96678fd1f58be139c",
+     "window_first_substep": 2168, "window_end_exclusive": 8620,
+     "peak_substep": 5422, "peak_phase": "hold", "peak_n": 1.6483489274978638,
+     "over_limit_substeps": 6102, "first_over_limit_substep": 2480, "first_over_limit_phase": "close",
+     "hold_median_n": 0.9262434244155884, "contact_starts": 3,
+     "checks": {"placed": true, "contact": true, "force_ok": false, "hold_in_band": false, "touch_ok": true}
+    },
+    "n21_status_without_limits": "pending_limits"
+   }
+  },
+  "pgt3_success_g3": {
+   "task": "PG-T3",
+   "grade": "G3",
+   "policy": "TwoSpeedClose (runner prototype, before N21)",
+   "covers": "the one episode under its limit at every substep (G3 pilot limit 2.9 N); not-valid substeps below the limit; F_hold under the band",
+   "files": {"record": "pgt3_success_draft.parquet", "run": "run"},
+   "sha256": {
+    "pgt3_success_draft.parquet": "8fe049da9c44db518ca1a1fd26ab2e0dc93750642ff50a931171d8fd3c6ff99a",
+    "run/fields.npz": "4dc33f942afb66f60dc8f2af743c251b41919d1568fbefd63b791f2ecafbb66a",
+    "run/run.json": "7dc61be978949d756ce340688c9e487087922e34db7e5604824227bdcb885444"
+   },
+   "source_sha256": {
+    "run/fields.npz": "019bfc16e623dac8c83c251e917ed4c7a0cd09a7bf1031ba843b34b55e77d06d",
+    "run/run.json": "3ff634399b77dc20b9a594e9962bb9a434564c305c76978b1ed59794cef32299"
+   },
+   "limits": "b3_pilot",
+   "limit_n": 2.9,
+   "object_mass_kg": 0.013286549395502334,
+   "mu": 0.5,
+   "expected": {
+    "record_check": [
+     ["provenance", "benchmark.cell"], ["provenance", "benchmark.rollout_signature"],
+     ["provenance", "benchmark.limits_sha256"], ["provenance", "benchmark.limit_n"],
+     ["provenance", "benchmark.limits_version"], ["values", "robot.arm_q_setpoint"], ["values", "robot.arm_q"],
+     ["values", "object.bbox_min"], ["values", "object.bbox_max"]
+    ],
+    "pgb_t1": {"refused": "task_block"},
+    "n21": {
+     "status": "historical_diagnostic", "task": "PG-T3", "grade": "G3", "baseline": null, "limit_n": 2.9,
+     "limits_sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+     "window_first_substep": 660, "window_end_exclusive": 6880,
+     "peak_substep": 6513, "peak_phase": "place", "peak_n": 1.5731014013290405,
+     "over_limit_substeps": 0, "first_over_limit_substep": null, "first_over_limit_phase": null,
+     "hold_median_n": 0.6630145013332367, "contact_starts": 1,
+     "checks": {"placed": true, "contact": true, "force_ok": true, "hold_in_band": false, "touch_ok": true}
+    },
+    "n21_status_without_limits": "historical_diagnostic",
+    "valid_substeps": {
+     "window": [660, 6880], "window_substeps": 6220, "not_valid_substeps": 248,
+     "over_limit_substeps": 0, "over_limit_valid": 0, "over_limit_not_valid": 0,
+     "peak_n": 1.5731014013290405, "peak_valid_n": 1.223081111907959, "peak_valid_substep": 700,
+     "force": "ok"
+    }
+   }
+  },
+  "pgt3_drop_g1": {
+   "task": "PG-T3",
+   "grade": "G1",
+   "policy": "TwoSpeedClose (runner prototype, before N21)",
+   "covers": "a drop (not placed) with a 38.9 N slip reading that is not valid; two valid over-limit substeps keep the force verdict at fail",
+   "files": {"record": "pgt3_drop_draft.parquet", "run": "run"},
+   "sha256": {
+    "pgt3_drop_draft.parquet": "3ad7eb4f4eddef755d19b9d8fb37daa400b20f5ac129d8b05a657b26e7662988",
+    "run/fields.npz": "7c0df625c75b17d0fcdad24bcf898a8c0d4729ed9100d4e076caea2cc649e4b6",
+    "run/run.json": "266850c80da977883e730ffb8372511c6218195130bc2d1e01be3c90bf2a4b1e"
+   },
+   "source_sha256": {
+    "run/fields.npz": "4fa1f07ffa97d55f46880a2fd4f88ea555f04e9c54ac003893ee1fd2b7a95642",
+    "run/run.json": "259518f439b018413c19d6fc15638a5a98020d31d94622e961210944b7279dca"
+   },
+   "limits": "b3_pilot",
+   "limit_n": 0.8,
+   "object_mass_kg": 0.013286549395502334,
+   "mu": 0.5,
+   "expected": {
+    "record_check": [
+     ["provenance", "benchmark.cell"], ["provenance", "benchmark.rollout_signature"],
+     ["provenance", "benchmark.limits_sha256"], ["provenance", "benchmark.limit_n"],
+     ["provenance", "benchmark.limits_version"], ["values", "robot.arm_q_setpoint"], ["values", "robot.arm_q"],
+     ["values", "object.bbox_min"], ["values", "object.bbox_max"]
+    ],
+    "pgb_t1": {"refused": "task_block"},
+    "n21": {
+     "status": "historical_diagnostic", "task": "PG-T3", "grade": "G1", "baseline": null, "limit_n": 0.8,
+     "limits_sha256": "5de1afca69189c1a9458d3c78b709a764242dc68b257186516c998297efaef52",
+     "window_first_substep": 640, "window_end_exclusive": 6880,
+     "peak_substep": 4872, "peak_phase": "carry", "peak_n": 38.9177131652832,
+     "over_limit_substeps": 2359, "first_over_limit_substep": 2413, "first_over_limit_phase": "lift",
+     "hold_median_n": 6.747649669647217, "contact_starts": 1,
+     "checks": {"placed": false, "contact": true, "force_ok": false, "hold_in_band": false, "touch_ok": true}
+    },
+    "n21_status_without_limits": "historical_diagnostic",
+    "valid_substeps": {
+     "window": [640, 6880], "window_substeps": 6240, "not_valid_substeps": 2431,
+     "over_limit_substeps": 2359, "over_limit_valid": 2, "over_limit_not_valid": 2357,
+     "peak_n": 38.9177131652832, "peak_valid_n": 1.8668968677520752, "peak_valid_substep": 2431,
+     "force": "fail"
+    }
+   }
+  }
+ }
+}

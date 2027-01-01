@@ -1,0 +1,488 @@
+{
+ "status": "finished",
+ "evaluation_signature": "6b4238bf8b1a6d4d3e23073d61ef90854e2725e5dfb1ff75abb909ff27e4bada",
+ "settings": {
+  "engine": {
+   "newton": "1.8.0",
+   "warp": "1.19.0"
+  },
+  "solver": {
+   "name": "VBD",
+   "iterations": 800,
+   "fps": 60,
+   "substeps": 10,
+   "friction_epsilon_m_s": 0.001,
+   "fast_math": true,
+   "rigid_compliant_alm": true,
+   "log_barrier": false,
+   "dat": false,
+   "full_surface_contact": false,
+   "self_contact": false
+  },
+  "contact": {
+   "ke_n_per_m": 100000.0,
+   "kd": 0.0,
+   "mu": 0.5,
+   "soft_contact_gap_m": 0.01,
+   "on": "model and every shape"
+  },
+  "gripper": {
+   "model": "kinematic_pads_2f140_urdf_chain",
+   "constants_sha256": "5eda593008ec8229083f2f3676536c4e0295bd8b81d8cee9f7f868f980d2edd8",
+   "jaw_speed_cap_m_per_s": 0.1,
+   "width_range_m": [
+    0.0,
+    0.12853462668069074
+   ],
+   "initial_width_m": 0.04903002941154103,
+   "pad_clearance_m": 0.003
+  },
+  "control": {
+   "policy_hz": 30,
+   "hold": "last command until the next policy step",
+   "touch": null
+  },
+  "settle": {
+   "frames": 240,
+   "arm": "row start TCP",
+   "jaw": "start width, still"
+  },
+  "arm_plan_hash": "b4784a18821fc9f105546abf3fa5b6aa2cb9371d7932ab91d0bad1b8711aa4ab",
+  "object": {
+   "card": "tofu_g1",
+   "card_sha256": "bf1cea17af52d0fb4720de230f898da40143ca43cdbc6a20c7874f9a4dcc5165",
+   "mesh_sha256": "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb",
+   "rest_mesh_sha256": "a1c70e841ed81a7e0cfec379b32060e9c1a917425fa2404e1194fc5503bf5d73",
+   "E_pa": 9580.061886437166,
+   "nu": 0.45,
+   "density_kg_m3": 1140.0,
+   "k_damp": 2.0,
+   "particle_radius_m": 0.0005980580141146442,
+   "rot_quat_xyzw": [
+    0.0,
+    0.0,
+    0.04003571821919499,
+    0.9991982492311889
+   ],
+   "placement_yaw_deg": 4.588981839606444,
+   "placement": "row pick point, resting on the plate",
+   "row_sha256": "1c1d16171494502e749ca20075aecb5ef58e1cefea96480d6eb313b5ab66c117",
+   "axis_scale": {
+    "x": 0.9977530013907295,
+    "y": 1.034006028698352,
+    "z": 1.0016864101086995
+   },
+   "E_scale": 1.0644513207152406,
+   "placement_xy_m": [
+    -0.0022449381851426574,
+    0.004475622896917373
+   ]
+  },
+  "fields": {
+   "pad_threshold_n": 0.1,
+   "closing_axis": "face-centre line (D1 option 1)",
+   "compressive_part": "clamp the net force (D2 option 1)"
+  },
+  "n21": {
+   "task": "PG-T3",
+   "baseline": "n21-fixed-width",
+   "v_slow_m_s": 0.005,
+   "public_width_m": 0.0184,
+   "fast_margin_m": 0.005,
+   "width_factor": 0.95
+  },
+  "n21_start": {
+   "set_sha256": "761635ee269e3f009e15c9786a8e91800706ddd8995a3b999049ddc2262c8633",
+   "row": {
+    "E_scale": 1.0644513207152406,
+    "approach_yaw_deg": 0.0,
+    "axis_scale": {
+     "x": 0.9977530013907295,
+     "y": 1.034006028698352,
+     "z": 1.0016864101086995
+    },
+    "front_camera": {
+     "azimuth_rad": -0.01387109124516377,
+     "elevation_deg": 34.180728062410985,
+     "standoff_m": 0.48764978969000067
+    },
+    "lateral_offset_m": 0.0001517088542478966,
+    "light": {
+     "azimuth_rad": 2.6354882785721223,
+     "elevation_deg": 56.34112003580424
+    },
+    "mesh_id": "tofu_piece",
+    "mesh_sha256": "b3cfafbc3faed039adef22344214c62f3a07c818fe6a4e1c262e1acc4f3eb5fb",
+    "noise_seed": 3354883271,
+    "pad_clearance_m": 0.003,
+    "pick_xy_jitter_m": [
+     0.004475622896917373,
+     0.0022449381851426574
+    ],
+    "rest_mesh_sha256": "a1c70e841ed81a7e0cfec379b32060e9c1a917425fa2404e1194fc5503bf5d73",
+    "row_id": "n21-01",
+    "seed": 21000,
+    "start_pose": {
+     "base_radius_m": 0.4835251948891719,
+     "height_m": 0.3149409527852632,
+     "pan_offset_rad": 1.2106814356496107,
+     "pan_sign": 1,
+     "yaw_offset_rad": 1.4591778727922233
+    },
+    "start_width_m": 0.04903002941154103,
+    "touch_seed": 2738743494,
+    "width_across_m": 0.019030029411541034,
+    "yaw_jitter_deg": 4.588981839606444
+   }
+  }
+ },
+ "draft_values": {
+  "policy_hz": {
+   "value": 30,
+   "source": "design draft 4-2, proposal"
+  },
+  "jaw_speed_cap_m_per_s": {
+   "value": 0.1,
+   "source": "design draft 4-2, proposal"
+  },
+  "jaw_width_range_m": {
+   "value": "URDF stroke",
+   "source": "design draft 4-2 says 0 to 0.140 m; the URDF pads open to WIDTH_OPEN_M"
+  }
+ },
+ "start_state": {
+  "mode_requested": "settle",
+  "row": "n21-01",
+  "key_sha256": "239869cecaf4125ad06f5b81204b07ce6417e1289003416607445173c6200e07",
+  "mode": "settle",
+  "meta": {
+   "frames_substeps": 2400,
+   "wall_s": 261.57290801778436,
+   "plate_normal_force_mean_last_0p1s_n": 0.13470144495368003,
+   "plate_normal_force_min_max_last_0p1s_n": [
+    0.1346517652273178,
+    0.13473910093307495
+   ],
+   "weight_n": 0.13469740277045844,
+   "plate_over_weight_last_0p1s": 1.0000300093627528,
+   "com_speed_last_0p1s_mm_s": 9.339382462264775e-05,
+   "com_m": [
+    -0.002243483904749155,
+    0.004478743765503168,
+    0.013508081436157227
+   ],
+   "min_z_m": 0.0005980185815133154,
+   "gate": {
+    "support_force_within_5pct": true,
+    "com_speed_below_1mm_s": true
+   }
+  },
+  "saved": true
+ },
+ "prototype": {
+  "policy": "TwoSpeedFixedWidth",
+  "policy_args": {
+   "final_width_m": 0.01748,
+   "public_width_m": 0.0184,
+   "v_slow_m_s": 0.005,
+   "policy_hz": 30.0,
+   "margin_m": 0.005,
+   "command_m": 0.017400000000000037,
+   "target_n": null,
+   "open_phase": "release",
+   "open_width_m": 0.04903002941154103,
+   "open_at_s": 14.366666666666667,
+   "mode": "open",
+   "hold_width_m": 0.01748,
+   "stop_t_s": null,
+   "stop_touch_n": null,
+   "slow_from_t_s": 3.266666666666667
+  },
+  "arm_plan": {
+   "name": "full_path_pgt3_carry_10cm",
+   "grasp_p_m": [
+    -0.002396647039390554,
+    0.004475622896917373,
+    0.23817069974855493
+   ],
+   "grasp_q_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ],
+   "segments": [
+    {
+     "phase": "search",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      -0.4710402512202736,
+      -0.36170547127986874,
+      0.14777025303670827
+     ]
+    },
+    {
+     "phase": "search",
+     "duration_s": 1.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.165
+     ]
+    },
+    {
+     "phase": "approach",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "descend",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "phase": "close",
+     "duration_s": 3.8666666666666667,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "phase": "lift",
+     "duration_s": 1.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "hold",
+     "duration_s": 2.5,
+     "end_offset_m": [
+      0.0,
+      0.0,
+      0.17
+     ]
+    },
+    {
+     "phase": "carry",
+     "duration_s": 2.5,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    },
+    {
+     "phase": "place",
+     "duration_s": 1.0,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.001
+     ]
+    },
+    {
+     "phase": "release",
+     "duration_s": 0.75,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.001
+     ]
+    },
+    {
+     "phase": "retreat",
+     "duration_s": 0.75,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    },
+    {
+     "phase": "rest",
+     "duration_s": 0.5,
+     "end_offset_m": [
+      0.0,
+      0.1,
+      0.17
+     ]
+    }
+   ],
+   "profile": "smoothstep",
+   "policy_start_phase": "close",
+   "start_offset_m": [
+    -0.4710402512202736,
+    -0.36170547127986874,
+    0.14777025303670827
+   ],
+   "start_yaw_rad": 1.4591778727922233
+  },
+  "object_pos_m": [
+   -0.0022449381851426574,
+   0.004475622896917373,
+   0.013770234680672433
+  ],
+  "object_extent_m": [
+   0.025499249377109266,
+   0.020868745822014964,
+   0.026344353333115578
+  ],
+  "object_mass_kg": 0.013730622096886691,
+  "particles": 1046,
+  "tets": 4947,
+  "card_file": "tofu_g1.toml",
+  "card_status": "literature-provisional",
+  "card_regime": "whole-part-literature-provisional",
+  "gripper_constants": {
+   "urdf_path": "assets/robots/ur7e_2f140/ur7e_2f140.urdf",
+   "finger_joint_xyz": [
+    0.0,
+    -0.030601,
+    0.054905
+   ],
+   "finger_joint_roll": 2.2957963267948966,
+   "finger_joint_limits_rad": [
+    0.0,
+    0.7
+   ],
+   "outer_finger_xyz": [
+    0.0,
+    0.01821998610742,
+    0.0260018192872234
+   ],
+   "inner_finger_joint_xyz": [
+    0.0,
+    0.0817554015893473,
+    -0.0282203446692936
+   ],
+   "inner_finger_joint_roll": -0.725,
+   "pad_xyz": [
+    0.0,
+    0.0457554015893473,
+    -0.0272203446692936
+   ],
+   "pad_box_size_m": [
+    0.03,
+    0.07,
+    0.0075
+   ],
+   "sha256": "5eda593008ec8229083f2f3676536c4e0295bd8b81d8cee9f7f868f980d2edd8"
+  },
+  "width_open_m": 0.12853462668069074,
+  "policy_steps": 491,
+  "substeps": 9820
+ },
+ "device": {
+  "name": "cuda:0",
+  "gpu": "NVIDIA H200",
+  "cuda_visible_devices": null
+ },
+ "timing": {
+  "build_s": 18.50969262048602,
+  "graph": true,
+  "graph_error": null,
+  "capture_s": 63.62754586338997,
+  "settle_wall_s": 261.57290801778436,
+  "loop_wall_s": 1089.0988598056138,
+  "sim_s": 16.366666666666667,
+  "wall_s_per_sim_s": 66.54371852172793,
+  "total_wall_s": 1436.065775461495,
+  "touch_readback": false,
+  "note": "loop_wall_s covers the episode's substep loop and the record read-back, not model build, graph capture or the settle",
+  "loop_start_unix": 1796644302.6909308,
+  "loop_end_unix": 1796645391.7897904,
+  "cameras": false,
+  "wall_s_per_sim_s_excl_png": 66.54371852172793,
+  "barrier": null,
+  "memory": {
+   "pid": 73,
+   "mempool_used_mem_current_bytes": 21022989,
+   "mempool_used_mem_high_bytes": 21022989,
+   "device_free_bytes": 149173698560,
+   "device_total_bytes": 150109880320
+  }
+ },
+ "cameras": null,
+ "result": {
+  "weight_n": 0.13469740277045844,
+  "first_contact_s": 3.615,
+  "first_contact_width_m": 0.02156666721743031,
+  "first_contact_substep_F_n": [
+   0.013469251804053783,
+   0.11445268243551254
+  ],
+  "first_contact_next_substep_F_n": [
+   0.07111812382936478,
+   0.08286722004413605
+  ],
+  "F_jaw_max_n": 23.463054656982422,
+  "F_jaw_max_s": 14.381666666666668,
+  "F_jaw_max_excl_first_contact_substep_n": 23.463054656982422,
+  "F_jaw_max_excl_first_contact_substep_s": 14.381666666666668,
+  "F_interval_mean_max_n": 8.361200079321861,
+  "plate_over_weight_wait": null,
+  "lift_m": 0.16999999999999998,
+  "object_min_z_end_of_hold_m": 0.16898047924041748,
+  "object_com_rise_m": 0.16981246788054705,
+  "plate_normal_force_last_0p1s_of_hold_max_n": 0.0,
+  "lifted": true,
+  "F_L_hold_mean_n": 0.9490203714370727,
+  "F_R_hold_mean_n": 0.9253722834587097,
+  "F_hold_substep_mean_n": [
+   0.9447611165841421,
+   0.9264717353185018
+  ],
+  "F_hold_end_n": [
+   0.9225738048553467,
+   0.9233400225639343
+  ],
+  "carry_tool_disp_m": 0.1,
+  "carry_object_disp_m": 0.09999293880537152,
+  "carry_min_z_m": 0.16876114904880524,
+  "carry_plate_force_max_n": 0.0,
+  "F_carry_max_n": 0.9804136753082275,
+  "F_carry_min_n": [
+   0.9100004434585571,
+   0.9087718725204468
+  ],
+  "carry_end_pads_in_contact": [
+   true,
+   true
+  ],
+  "dropped_before_place": false,
+  "held_through_carry": true,
+  "place_end_min_z_m": 0.0005979265552014112,
+  "place_end_object_disp_m": 0.09999624360352755,
+  "place_end_F_n": [
+   1.06720769405365,
+   1.0682272911071777
+  ],
+  "rest_plate_over_weight": 0.9999969249019873,
+  "rest_com_speed_mm_s": 0.0005018983483428282,
+  "rest_object_disp_m": 0.09992954600602388,
+  "rest_min_z_m": 0.0005980185815133154,
+  "rest_pad_contact": false,
+  "placed": true,
+  "soft_contact_count_max": 1680,
+  "soft_contact_max": 3138,
+  "outward_records_max": [
+   5,
+   2
+  ],
+  "clamp_net_vs_per_record_max_diff_n": 0.14980196952819824,
+  "width_across_m": 0.019030029411541034
+ }
+}

@@ -1,0 +1,55 @@
+# Scoring configuration, version 3. Kept for the records that name it; the benchmark uses version 6.
+# Records and results files name the SHA-256 of the VALUES (the parsed TOML as sorted JSON), so comments and layout do not change the hash and
+# any changed value does. No rollout and no score reads [compare] and [check].
+name = "force-loop-scoring"
+version = 3
+
+[solver]
+fps = 60
+substeps = 10                          # 600 sub-steps/s (selected)
+iterations = 800                       # solver iterations a substep
+enable_fast_math = true                # selected
+rigid_compliant_alm = true             # selected, passed explicitly
+
+[contact]
+ke_n_per_m = 1.0e5                     # model.soft_contact_ke and every shape ke (selected)
+kd = 0.0                               # no first-contact transient
+mu = "card"                            # the card's friction on the model and on every shape
+friction_epsilon_m_per_s = 1.0e-3      # passed explicitly (1.8.0 default 1e-2)
+soft_contact_gap_m = 0.01
+rigid_soft_full_surface_contact = false
+rigid_soft_contact_use_log_barrier = false
+rigid_soft_enable_dat = false
+
+[force]
+press = "total reaction on the tool from CONTACT_F, magnitude of (sensor_fx, sensor_fy, sensor_fz)"
+grasp = "per-jaw force along the inward closing axis from CONTACT_F, Fjaw = max(F_L, F_R)"
+sensor_lowpass_hz = 100.0              # first-order, as the cell's F/T sensor
+
+[robustness]                           # the stability test
+contact_ke_factors = [0.5, 2.0]        # on the model and on every shape together
+iteration_factor = 0.5
+verdict_changes_allowed = 0
+report = "max change in s_pass"        # reported with the verdicts
+
+[convergence]
+rule = "plate force at rest within 5 % of the weight on sponge 3 and the wool ball, 6400 iterations as the reference"
+
+[compare]
+zero = "line"
+band_lo_n = 0.5
+band_hi_frac = 0.2
+cross_n = 0.1
+min_band_points = 5
+dedupe = "mean"
+band_variants = [[0.4, 0.2], [0.6, 0.2], [0.5, 0.15], [0.5, 0.25]]
+f_floor_n = 0.5
+real_force = "magnitude"
+sim_force = "magnitude"
+ripple_skip_s = 0.043
+interpolation = "linear, never extrapolated"
+range = "the card's [calibration].calibrated_travel_mm"
+
+[check]
+s_log10 = "PENDING"
+rule = "PASS if |e_i| <= s/2 for every i in W, RMS(e) <= s and no simulated force <= 0 in W"

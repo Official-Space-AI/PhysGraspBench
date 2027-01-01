@@ -1,0 +1,10 @@
+{"format": "physgraspbench-limits", "format_version": "1.0", "version": "20261224_benchmark", "date": "2026-12-24", "source": "benchmark", "pilot": false, "scoring_rule": "nominal",
+ "note": "The numbers are those of 20261223_b3, which earlier results name. What they are: README.md, and docs/eval_protocol.md section 13.",
+ "entries": [
+  {"species": "tofu", "grade": "G1", "status": "Set by the benchmark, not measured", "flim_n": 0.8, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null},
+  {"species": "tofu", "grade": "G2", "status": "Set by the benchmark, not measured", "flim_n": 1.6, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null},
+  {"species": "tofu", "grade": "G3", "status": "Set by the benchmark, not measured", "flim_n": 2.9, "fsafe_n": null, "tested_range_n": null, "n_specimens": null,
+   "jig": null, "source_records_sha256": null}
+ ]}

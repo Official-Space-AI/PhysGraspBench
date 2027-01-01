@@ -1,0 +1,10 @@
+PhysGraspBench
+Copyright 2026 SpaceAI
+
+The benchmark's original source code is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The UR5e and Robotiq 2F-140 mesh files carry their own license notices in
+src/spaceai_benchmark/data/robot/ur5e/LICENSE and
+src/spaceai_benchmark/data/robot/robotiq_2f140/LICENSE.
+Registered object mesh manifests describe the provenance and rights of each asset.

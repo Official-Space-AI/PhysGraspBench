@@ -1,0 +1,2 @@
+# Frozen files and sources are compared by hash, so git keeps every byte as it is, on Windows too.
+* -text

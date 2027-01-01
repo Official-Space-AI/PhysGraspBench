@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+runs/
+.venv/
+# Frozen set: settled states, settle results and arm plans come with the data repository (hashes in the row files)
+frozen/state/
+frozen/settle/
+frozen/arm/
+# What the download command installs, and trainings
+/data/
+.spaceai-download/
+/outputs/

@@ -1,0 +1,3 @@
+{"as_k":3,"candidate":3,"reason":"rule (3) IK: wrist_3_joint at 3.34 rad/s, over 3.14 (settled centre)","seed":110003}
+{"as_k":5,"candidate":6,"reason":"rule (3) IK: wrist_3_joint at 3.28 rad/s, over 3.14 (settled centre)","seed":110006}
+{"as_k":11,"candidate":13,"reason":"rule (3) IK: wrist_3_joint at 3.26 rad/s, over 3.14 (settled centre)","seed":110013}

@@ -1,0 +1,5613 @@
+{
+  "format": "physgraspbench-results",
+  "format_version": "2.1",
+  "benchmark_version": "1.0.0",
+  "release": {
+    "frozen_sets": {
+      "PG-T2": "1fd35cb48617a52235bd19fef1a7c75ea1e44060706e7b0176ce3921a7495249"
+    },
+    "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+    "limits": {
+      "version": "20261224_press",
+      "sha256": "f7133222149717718d99899d52cd32c1a466695276149eb9e933fdc0794a5274",
+      "pilot": false
+    },
+    "rollout_signatures": {
+      "PG-T2": {
+        "tofu_g1": "6cbe077cad6716787a8a278056b62ae88cd337e7b1d1484ef3e8e910c270750a",
+        "tofu_g2": "07485b38005477351dae15566da68581a9a328c8b72e66f16a1fa4f3296fccb0",
+        "tofu_g3": "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3",
+        "tofu_g3 at 0.5": "1f4ef838d400e633740ea90747a1873b877e4964eece1e6095e7fbbc48312098"
+      }
+    }
+  },
+  "task_score": [
+    {
+      "model": "scripted-touch",
+      "task": "PG-T1",
+      "status": "complete",
+      "score": 1.0,
+      "interval": [
+        0.9698089559531854,
+        1.0
+      ],
+      "starts_passed": null
+    },
+    {
+      "model": "scripted-touch",
+      "task": "PG-T2",
+      "status": "complete",
+      "score": 1.0,
+      "interval": [
+        0.9661516600277031,
+        1.0
+      ],
+      "starts_passed": [
+        {
+          "seed": 0,
+          "rows_per_start": 2,
+          "starts": 120,
+          "passed": 120,
+          "rate": 1.0,
+          "interval": [
+            0.9689808335812966,
+            1.0
+          ],
+          "starts_not_complete": 0
+        }
+      ]
+    },
+    {
+      "model": "scripted-width",
+      "task": "PG-T1",
+      "status": "complete",
+      "score": 1.0,
+      "interval": [
+        0.9698089559531854,
+        1.0
+      ],
+      "starts_passed": null
+    },
+    {
+      "model": "scripted-width",
+      "task": "PG-T2",
+      "status": "complete",
+      "score": 0.10416666666666666,
+      "interval": [
+        0.05416666666666667,
+        0.15833333333333333
+      ],
+      "starts_passed": [
+        {
+          "seed": 0,
+          "rows_per_start": 2,
+          "starts": 120,
+          "passed": 5,
+          "rate": 0.041666666666666664,
+          "interval": [
+            0.017926716880109515,
+            0.09384085233703535
+          ],
+          "starts_not_complete": 0
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "scripted-touch",
+      "baseline": true,
+      "base": "scripted, sees no image; the arm follows the path of the task and it commands the jaws alone: it holds the mean of the two touch readings at 0.7 of the given limit",
+      "pretrained_weights": null,
+      "code": {
+        "repo": "Official-Space-AI/spaceai-benchmark",
+        "commit": "b77c2c0116815f1fb707457b491466097087bd67"
+      },
+      "inputs": {
+        "cameras": [],
+        "image_hw": null,
+        "state": [
+          "robot.gripper_width_m",
+          "sim_time_s"
+        ],
+        "touch": true,
+        "limit": true
+      },
+      "actions": "absolute jaw width [m], one target per policy step",
+      "chunk": {
+        "execute": 1,
+        "predict": 1
+      },
+      "recipe": null,
+      "demos": null,
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03"
+        }
+      ],
+      "seeds_trained": null,
+      "checkpoint_selection": null,
+      "track": "touch",
+      "eval_image_digest": null,
+      "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+      "inference_latency_ms": null,
+      "status": {
+        "PG-T1": "complete",
+        "PG-T2": "complete"
+      }
+    },
+    {
+      "name": "scripted-width",
+      "baseline": true,
+      "base": "scripted, sees no image; the arm follows the path of the task and it commands the jaws alone: it closes to one width for each limit and holds it",
+      "pretrained_weights": null,
+      "code": {
+        "repo": "Official-Space-AI/spaceai-benchmark",
+        "commit": "b77c2c0116815f1fb707457b491466097087bd67"
+      },
+      "inputs": {
+        "cameras": [],
+        "image_hw": null,
+        "state": [
+          "robot.gripper_width_m",
+          "sim_time_s"
+        ],
+        "touch": false,
+        "limit": true
+      },
+      "actions": "absolute jaw width [m], one target per policy step",
+      "chunk": {
+        "execute": 1,
+        "predict": 1
+      },
+      "recipe": null,
+      "demos": null,
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9"
+        }
+      ],
+      "seeds_trained": null,
+      "checkpoint_selection": null,
+      "track": "standard",
+      "eval_image_digest": null,
+      "scoring_config_hash": "d51d19f0072c10aff96202e9b1f9a349ee7f932769a91585c9ccf195f33be2b5",
+      "inference_latency_ms": null,
+      "status": {
+        "PG-T1": "complete",
+        "PG-T2": "complete"
+      }
+    }
+  ],
+  "results": [
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T1",
+      "cell": "ga_p",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-p-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "07485b38005477351dae15566da68581a9a328c8b72e66f16a1fa4f3296fccb0",
+        "6cbe077cad6716787a8a278056b62ae88cd337e7b1d1484ef3e8e910c270750a"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "1a2cc303220a6b2439a284883149bfc6b00d10e06b1c8e6b2eddfc5856db510b",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T1",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-s-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "d281ebefd0e46cc18913e0b5648578ff04ddfece5766e243c1635ed65b9d0ddb",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T1",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 120,
+      "rate": 1.0,
+      "interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          1,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          1,
+          1
+        ],
+        "pg-t2-train-003": [
+          1,
+          1
+        ],
+        "pg-t2-train-004": [
+          1,
+          1
+        ],
+        "pg-t2-train-005": [
+          1,
+          1
+        ],
+        "pg-t2-train-006": [
+          1,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          1,
+          1
+        ],
+        "pg-t2-train-009": [
+          1,
+          1
+        ],
+        "pg-t2-train-010": [
+          1,
+          1
+        ],
+        "pg-t2-train-011": [
+          1,
+          1
+        ],
+        "pg-t2-train-012": [
+          1,
+          1
+        ],
+        "pg-t2-train-013": [
+          1,
+          1
+        ],
+        "pg-t2-train-014": [
+          1,
+          1
+        ],
+        "pg-t2-train-015": [
+          1,
+          1
+        ],
+        "pg-t2-train-016": [
+          1,
+          1
+        ],
+        "pg-t2-train-017": [
+          1,
+          1
+        ],
+        "pg-t2-train-018": [
+          1,
+          1
+        ],
+        "pg-t2-train-019": [
+          1,
+          1
+        ],
+        "pg-t2-train-020": [
+          1,
+          1
+        ],
+        "pg-t2-train-021": [
+          1,
+          1
+        ],
+        "pg-t2-train-022": [
+          1,
+          1
+        ],
+        "pg-t2-train-023": [
+          1,
+          1
+        ],
+        "pg-t2-train-024": [
+          1,
+          1
+        ],
+        "pg-t2-train-025": [
+          1,
+          1
+        ],
+        "pg-t2-train-026": [
+          1,
+          1
+        ],
+        "pg-t2-train-027": [
+          1,
+          1
+        ],
+        "pg-t2-train-028": [
+          1,
+          1
+        ],
+        "pg-t2-train-029": [
+          1,
+          1
+        ],
+        "pg-t2-train-030": [
+          1,
+          1
+        ],
+        "pg-t2-train-031": [
+          1,
+          1
+        ],
+        "pg-t2-train-032": [
+          1,
+          1
+        ],
+        "pg-t2-train-033": [
+          1,
+          1
+        ],
+        "pg-t2-train-034": [
+          1,
+          1
+        ],
+        "pg-t2-train-035": [
+          1,
+          1
+        ],
+        "pg-t2-train-036": [
+          1,
+          1
+        ],
+        "pg-t2-train-037": [
+          1,
+          1
+        ],
+        "pg-t2-train-038": [
+          1,
+          1
+        ],
+        "pg-t2-train-039": [
+          1,
+          1
+        ],
+        "pg-t2-train-040": [
+          1,
+          1
+        ],
+        "pg-t2-train-041": [
+          1,
+          1
+        ],
+        "pg-t2-train-042": [
+          1,
+          1
+        ],
+        "pg-t2-train-043": [
+          1,
+          1
+        ],
+        "pg-t2-train-044": [
+          1,
+          1
+        ],
+        "pg-t2-train-045": [
+          1,
+          1
+        ],
+        "pg-t2-train-046": [
+          1,
+          1
+        ],
+        "pg-t2-train-047": [
+          1,
+          1
+        ],
+        "pg-t2-train-048": [
+          1,
+          1
+        ],
+        "pg-t2-train-049": [
+          1,
+          1
+        ],
+        "pg-t2-train-050": [
+          1,
+          1
+        ],
+        "pg-t2-train-051": [
+          1,
+          1
+        ],
+        "pg-t2-train-052": [
+          1,
+          1
+        ],
+        "pg-t2-train-053": [
+          1,
+          1
+        ],
+        "pg-t2-train-054": [
+          1,
+          1
+        ],
+        "pg-t2-train-055": [
+          1,
+          1
+        ],
+        "pg-t2-train-056": [
+          1,
+          1
+        ],
+        "pg-t2-train-057": [
+          1,
+          1
+        ],
+        "pg-t2-train-058": [
+          1,
+          1
+        ],
+        "pg-t2-train-059": [
+          1,
+          1
+        ],
+        "pg-t2-train-060": [
+          1,
+          1
+        ],
+        "pg-t2-train-061": [
+          1,
+          1
+        ],
+        "pg-t2-train-062": [
+          1,
+          1
+        ],
+        "pg-t2-train-063": [
+          1,
+          1
+        ],
+        "pg-t2-train-064": [
+          1,
+          1
+        ],
+        "pg-t2-train-065": [
+          1,
+          1
+        ],
+        "pg-t2-train-066": [
+          1,
+          1
+        ],
+        "pg-t2-train-067": [
+          1,
+          1
+        ],
+        "pg-t2-train-068": [
+          1,
+          1
+        ],
+        "pg-t2-train-069": [
+          1,
+          1
+        ],
+        "pg-t2-train-070": [
+          1,
+          1
+        ],
+        "pg-t2-train-071": [
+          1,
+          1
+        ],
+        "pg-t2-train-072": [
+          1,
+          1
+        ],
+        "pg-t2-train-073": [
+          1,
+          1
+        ],
+        "pg-t2-train-074": [
+          1,
+          1
+        ],
+        "pg-t2-train-075": [
+          1,
+          1
+        ],
+        "pg-t2-train-076": [
+          1,
+          1
+        ],
+        "pg-t2-train-077": [
+          1,
+          1
+        ],
+        "pg-t2-train-078": [
+          1,
+          1
+        ],
+        "pg-t2-train-079": [
+          1,
+          1
+        ],
+        "pg-t2-train-080": [
+          1,
+          1
+        ],
+        "pg-t2-train-081": [
+          1,
+          1
+        ],
+        "pg-t2-train-082": [
+          1,
+          1
+        ],
+        "pg-t2-train-083": [
+          1,
+          1
+        ],
+        "pg-t2-train-084": [
+          1,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          1,
+          1
+        ],
+        "pg-t2-train-087": [
+          1,
+          1
+        ],
+        "pg-t2-train-088": [
+          1,
+          1
+        ],
+        "pg-t2-train-089": [
+          1,
+          1
+        ],
+        "pg-t2-train-090": [
+          1,
+          1
+        ],
+        "pg-t2-train-091": [
+          1,
+          1
+        ],
+        "pg-t2-train-092": [
+          1,
+          1
+        ],
+        "pg-t2-train-093": [
+          1,
+          1
+        ],
+        "pg-t2-train-094": [
+          1,
+          1
+        ],
+        "pg-t2-train-095": [
+          1,
+          1
+        ],
+        "pg-t2-train-096": [
+          1,
+          1
+        ],
+        "pg-t2-train-097": [
+          1,
+          1
+        ],
+        "pg-t2-train-098": [
+          1,
+          1
+        ],
+        "pg-t2-train-099": [
+          1,
+          1
+        ],
+        "pg-t2-train-100": [
+          1,
+          1
+        ],
+        "pg-t2-train-101": [
+          1,
+          1
+        ],
+        "pg-t2-train-102": [
+          1,
+          1
+        ],
+        "pg-t2-train-103": [
+          1,
+          1
+        ],
+        "pg-t2-train-104": [
+          1,
+          1
+        ],
+        "pg-t2-train-105": [
+          1,
+          1
+        ],
+        "pg-t2-train-106": [
+          1,
+          1
+        ],
+        "pg-t2-train-107": [
+          1,
+          1
+        ],
+        "pg-t2-train-108": [
+          1,
+          1
+        ],
+        "pg-t2-train-109": [
+          1,
+          1
+        ],
+        "pg-t2-train-110": [
+          1,
+          1
+        ],
+        "pg-t2-train-111": [
+          1,
+          1
+        ],
+        "pg-t2-train-112": [
+          1,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          1,
+          1
+        ],
+        "pg-t2-train-115": [
+          1,
+          1
+        ],
+        "pg-t2-train-116": [
+          1,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          1,
+          1
+        ],
+        "pg-t2-train-119": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "2df7eb09960783fd1d5a9d6118c1cb55fb59da589f93f5f7a11cd3356e835bf8",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T2",
+      "cell": "ga_p",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-p-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "07485b38005477351dae15566da68581a9a328c8b72e66f16a1fa4f3296fccb0",
+        "6cbe077cad6716787a8a278056b62ae88cd337e7b1d1484ef3e8e910c270750a"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "1a2cc303220a6b2439a284883149bfc6b00d10e06b1c8e6b2eddfc5856db510b",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T2",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-s-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "d281ebefd0e46cc18913e0b5648578ff04ddfece5766e243c1635ed65b9d0ddb",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T2",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 120,
+      "rate": 1.0,
+      "interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          1,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          1,
+          1
+        ],
+        "pg-t2-train-003": [
+          1,
+          1
+        ],
+        "pg-t2-train-004": [
+          1,
+          1
+        ],
+        "pg-t2-train-005": [
+          1,
+          1
+        ],
+        "pg-t2-train-006": [
+          1,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          1,
+          1
+        ],
+        "pg-t2-train-009": [
+          1,
+          1
+        ],
+        "pg-t2-train-010": [
+          1,
+          1
+        ],
+        "pg-t2-train-011": [
+          1,
+          1
+        ],
+        "pg-t2-train-012": [
+          1,
+          1
+        ],
+        "pg-t2-train-013": [
+          1,
+          1
+        ],
+        "pg-t2-train-014": [
+          1,
+          1
+        ],
+        "pg-t2-train-015": [
+          1,
+          1
+        ],
+        "pg-t2-train-016": [
+          1,
+          1
+        ],
+        "pg-t2-train-017": [
+          1,
+          1
+        ],
+        "pg-t2-train-018": [
+          1,
+          1
+        ],
+        "pg-t2-train-019": [
+          1,
+          1
+        ],
+        "pg-t2-train-020": [
+          1,
+          1
+        ],
+        "pg-t2-train-021": [
+          1,
+          1
+        ],
+        "pg-t2-train-022": [
+          1,
+          1
+        ],
+        "pg-t2-train-023": [
+          1,
+          1
+        ],
+        "pg-t2-train-024": [
+          1,
+          1
+        ],
+        "pg-t2-train-025": [
+          1,
+          1
+        ],
+        "pg-t2-train-026": [
+          1,
+          1
+        ],
+        "pg-t2-train-027": [
+          1,
+          1
+        ],
+        "pg-t2-train-028": [
+          1,
+          1
+        ],
+        "pg-t2-train-029": [
+          1,
+          1
+        ],
+        "pg-t2-train-030": [
+          1,
+          1
+        ],
+        "pg-t2-train-031": [
+          1,
+          1
+        ],
+        "pg-t2-train-032": [
+          1,
+          1
+        ],
+        "pg-t2-train-033": [
+          1,
+          1
+        ],
+        "pg-t2-train-034": [
+          1,
+          1
+        ],
+        "pg-t2-train-035": [
+          1,
+          1
+        ],
+        "pg-t2-train-036": [
+          1,
+          1
+        ],
+        "pg-t2-train-037": [
+          1,
+          1
+        ],
+        "pg-t2-train-038": [
+          1,
+          1
+        ],
+        "pg-t2-train-039": [
+          1,
+          1
+        ],
+        "pg-t2-train-040": [
+          1,
+          1
+        ],
+        "pg-t2-train-041": [
+          1,
+          1
+        ],
+        "pg-t2-train-042": [
+          1,
+          1
+        ],
+        "pg-t2-train-043": [
+          1,
+          1
+        ],
+        "pg-t2-train-044": [
+          1,
+          1
+        ],
+        "pg-t2-train-045": [
+          1,
+          1
+        ],
+        "pg-t2-train-046": [
+          1,
+          1
+        ],
+        "pg-t2-train-047": [
+          1,
+          1
+        ],
+        "pg-t2-train-048": [
+          1,
+          1
+        ],
+        "pg-t2-train-049": [
+          1,
+          1
+        ],
+        "pg-t2-train-050": [
+          1,
+          1
+        ],
+        "pg-t2-train-051": [
+          1,
+          1
+        ],
+        "pg-t2-train-052": [
+          1,
+          1
+        ],
+        "pg-t2-train-053": [
+          1,
+          1
+        ],
+        "pg-t2-train-054": [
+          1,
+          1
+        ],
+        "pg-t2-train-055": [
+          1,
+          1
+        ],
+        "pg-t2-train-056": [
+          1,
+          1
+        ],
+        "pg-t2-train-057": [
+          1,
+          1
+        ],
+        "pg-t2-train-058": [
+          1,
+          1
+        ],
+        "pg-t2-train-059": [
+          1,
+          1
+        ],
+        "pg-t2-train-060": [
+          1,
+          1
+        ],
+        "pg-t2-train-061": [
+          1,
+          1
+        ],
+        "pg-t2-train-062": [
+          1,
+          1
+        ],
+        "pg-t2-train-063": [
+          1,
+          1
+        ],
+        "pg-t2-train-064": [
+          1,
+          1
+        ],
+        "pg-t2-train-065": [
+          1,
+          1
+        ],
+        "pg-t2-train-066": [
+          1,
+          1
+        ],
+        "pg-t2-train-067": [
+          1,
+          1
+        ],
+        "pg-t2-train-068": [
+          1,
+          1
+        ],
+        "pg-t2-train-069": [
+          1,
+          1
+        ],
+        "pg-t2-train-070": [
+          1,
+          1
+        ],
+        "pg-t2-train-071": [
+          1,
+          1
+        ],
+        "pg-t2-train-072": [
+          1,
+          1
+        ],
+        "pg-t2-train-073": [
+          1,
+          1
+        ],
+        "pg-t2-train-074": [
+          1,
+          1
+        ],
+        "pg-t2-train-075": [
+          1,
+          1
+        ],
+        "pg-t2-train-076": [
+          1,
+          1
+        ],
+        "pg-t2-train-077": [
+          1,
+          1
+        ],
+        "pg-t2-train-078": [
+          1,
+          1
+        ],
+        "pg-t2-train-079": [
+          1,
+          1
+        ],
+        "pg-t2-train-080": [
+          1,
+          1
+        ],
+        "pg-t2-train-081": [
+          1,
+          1
+        ],
+        "pg-t2-train-082": [
+          1,
+          1
+        ],
+        "pg-t2-train-083": [
+          1,
+          1
+        ],
+        "pg-t2-train-084": [
+          1,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          1,
+          1
+        ],
+        "pg-t2-train-087": [
+          1,
+          1
+        ],
+        "pg-t2-train-088": [
+          1,
+          1
+        ],
+        "pg-t2-train-089": [
+          1,
+          1
+        ],
+        "pg-t2-train-090": [
+          1,
+          1
+        ],
+        "pg-t2-train-091": [
+          1,
+          1
+        ],
+        "pg-t2-train-092": [
+          1,
+          1
+        ],
+        "pg-t2-train-093": [
+          1,
+          1
+        ],
+        "pg-t2-train-094": [
+          1,
+          1
+        ],
+        "pg-t2-train-095": [
+          1,
+          1
+        ],
+        "pg-t2-train-096": [
+          1,
+          1
+        ],
+        "pg-t2-train-097": [
+          1,
+          1
+        ],
+        "pg-t2-train-098": [
+          1,
+          1
+        ],
+        "pg-t2-train-099": [
+          1,
+          1
+        ],
+        "pg-t2-train-100": [
+          1,
+          1
+        ],
+        "pg-t2-train-101": [
+          1,
+          1
+        ],
+        "pg-t2-train-102": [
+          1,
+          1
+        ],
+        "pg-t2-train-103": [
+          1,
+          1
+        ],
+        "pg-t2-train-104": [
+          1,
+          1
+        ],
+        "pg-t2-train-105": [
+          1,
+          1
+        ],
+        "pg-t2-train-106": [
+          1,
+          1
+        ],
+        "pg-t2-train-107": [
+          1,
+          1
+        ],
+        "pg-t2-train-108": [
+          1,
+          1
+        ],
+        "pg-t2-train-109": [
+          1,
+          1
+        ],
+        "pg-t2-train-110": [
+          1,
+          1
+        ],
+        "pg-t2-train-111": [
+          1,
+          1
+        ],
+        "pg-t2-train-112": [
+          1,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          1,
+          1
+        ],
+        "pg-t2-train-115": [
+          1,
+          1
+        ],
+        "pg-t2-train-116": [
+          1,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          1,
+          1
+        ],
+        "pg-t2-train-119": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "2df7eb09960783fd1d5a9d6118c1cb55fb59da589f93f5f7a11cd3356e835bf8",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-touch",
+      "seed": 0,
+      "checkpoint_sha256": "a9c3d97d5d9ec5300941328e1f38d13411cb7b774a4f122f786ca1dcef5f3c03",
+      "task": "PG-T2",
+      "cell": "train_half",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 120,
+      "rate": 1.0,
+      "interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          1,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          1,
+          1
+        ],
+        "pg-t2-train-003": [
+          1,
+          1
+        ],
+        "pg-t2-train-004": [
+          1,
+          1
+        ],
+        "pg-t2-train-005": [
+          1,
+          1
+        ],
+        "pg-t2-train-006": [
+          1,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          1,
+          1
+        ],
+        "pg-t2-train-009": [
+          1,
+          1
+        ],
+        "pg-t2-train-010": [
+          1,
+          1
+        ],
+        "pg-t2-train-011": [
+          1,
+          1
+        ],
+        "pg-t2-train-012": [
+          1,
+          1
+        ],
+        "pg-t2-train-013": [
+          1,
+          1
+        ],
+        "pg-t2-train-014": [
+          1,
+          1
+        ],
+        "pg-t2-train-015": [
+          1,
+          1
+        ],
+        "pg-t2-train-016": [
+          1,
+          1
+        ],
+        "pg-t2-train-017": [
+          1,
+          1
+        ],
+        "pg-t2-train-018": [
+          1,
+          1
+        ],
+        "pg-t2-train-019": [
+          1,
+          1
+        ],
+        "pg-t2-train-020": [
+          1,
+          1
+        ],
+        "pg-t2-train-021": [
+          1,
+          1
+        ],
+        "pg-t2-train-022": [
+          1,
+          1
+        ],
+        "pg-t2-train-023": [
+          1,
+          1
+        ],
+        "pg-t2-train-024": [
+          1,
+          1
+        ],
+        "pg-t2-train-025": [
+          1,
+          1
+        ],
+        "pg-t2-train-026": [
+          1,
+          1
+        ],
+        "pg-t2-train-027": [
+          1,
+          1
+        ],
+        "pg-t2-train-028": [
+          1,
+          1
+        ],
+        "pg-t2-train-029": [
+          1,
+          1
+        ],
+        "pg-t2-train-030": [
+          1,
+          1
+        ],
+        "pg-t2-train-031": [
+          1,
+          1
+        ],
+        "pg-t2-train-032": [
+          1,
+          1
+        ],
+        "pg-t2-train-033": [
+          1,
+          1
+        ],
+        "pg-t2-train-034": [
+          1,
+          1
+        ],
+        "pg-t2-train-035": [
+          1,
+          1
+        ],
+        "pg-t2-train-036": [
+          1,
+          1
+        ],
+        "pg-t2-train-037": [
+          1,
+          1
+        ],
+        "pg-t2-train-038": [
+          1,
+          1
+        ],
+        "pg-t2-train-039": [
+          1,
+          1
+        ],
+        "pg-t2-train-040": [
+          1,
+          1
+        ],
+        "pg-t2-train-041": [
+          1,
+          1
+        ],
+        "pg-t2-train-042": [
+          1,
+          1
+        ],
+        "pg-t2-train-043": [
+          1,
+          1
+        ],
+        "pg-t2-train-044": [
+          1,
+          1
+        ],
+        "pg-t2-train-045": [
+          1,
+          1
+        ],
+        "pg-t2-train-046": [
+          1,
+          1
+        ],
+        "pg-t2-train-047": [
+          1,
+          1
+        ],
+        "pg-t2-train-048": [
+          1,
+          1
+        ],
+        "pg-t2-train-049": [
+          1,
+          1
+        ],
+        "pg-t2-train-050": [
+          1,
+          1
+        ],
+        "pg-t2-train-051": [
+          1,
+          1
+        ],
+        "pg-t2-train-052": [
+          1,
+          1
+        ],
+        "pg-t2-train-053": [
+          1,
+          1
+        ],
+        "pg-t2-train-054": [
+          1,
+          1
+        ],
+        "pg-t2-train-055": [
+          1,
+          1
+        ],
+        "pg-t2-train-056": [
+          1,
+          1
+        ],
+        "pg-t2-train-057": [
+          1,
+          1
+        ],
+        "pg-t2-train-058": [
+          1,
+          1
+        ],
+        "pg-t2-train-059": [
+          1,
+          1
+        ],
+        "pg-t2-train-060": [
+          1,
+          1
+        ],
+        "pg-t2-train-061": [
+          1,
+          1
+        ],
+        "pg-t2-train-062": [
+          1,
+          1
+        ],
+        "pg-t2-train-063": [
+          1,
+          1
+        ],
+        "pg-t2-train-064": [
+          1,
+          1
+        ],
+        "pg-t2-train-065": [
+          1,
+          1
+        ],
+        "pg-t2-train-066": [
+          1,
+          1
+        ],
+        "pg-t2-train-067": [
+          1,
+          1
+        ],
+        "pg-t2-train-068": [
+          1,
+          1
+        ],
+        "pg-t2-train-069": [
+          1,
+          1
+        ],
+        "pg-t2-train-070": [
+          1,
+          1
+        ],
+        "pg-t2-train-071": [
+          1,
+          1
+        ],
+        "pg-t2-train-072": [
+          1,
+          1
+        ],
+        "pg-t2-train-073": [
+          1,
+          1
+        ],
+        "pg-t2-train-074": [
+          1,
+          1
+        ],
+        "pg-t2-train-075": [
+          1,
+          1
+        ],
+        "pg-t2-train-076": [
+          1,
+          1
+        ],
+        "pg-t2-train-077": [
+          1,
+          1
+        ],
+        "pg-t2-train-078": [
+          1,
+          1
+        ],
+        "pg-t2-train-079": [
+          1,
+          1
+        ],
+        "pg-t2-train-080": [
+          1,
+          1
+        ],
+        "pg-t2-train-081": [
+          1,
+          1
+        ],
+        "pg-t2-train-082": [
+          1,
+          1
+        ],
+        "pg-t2-train-083": [
+          1,
+          1
+        ],
+        "pg-t2-train-084": [
+          1,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          1,
+          1
+        ],
+        "pg-t2-train-087": [
+          1,
+          1
+        ],
+        "pg-t2-train-088": [
+          1,
+          1
+        ],
+        "pg-t2-train-089": [
+          1,
+          1
+        ],
+        "pg-t2-train-090": [
+          1,
+          1
+        ],
+        "pg-t2-train-091": [
+          1,
+          1
+        ],
+        "pg-t2-train-092": [
+          1,
+          1
+        ],
+        "pg-t2-train-093": [
+          1,
+          1
+        ],
+        "pg-t2-train-094": [
+          1,
+          1
+        ],
+        "pg-t2-train-095": [
+          1,
+          1
+        ],
+        "pg-t2-train-096": [
+          1,
+          1
+        ],
+        "pg-t2-train-097": [
+          1,
+          1
+        ],
+        "pg-t2-train-098": [
+          1,
+          1
+        ],
+        "pg-t2-train-099": [
+          1,
+          1
+        ],
+        "pg-t2-train-100": [
+          1,
+          1
+        ],
+        "pg-t2-train-101": [
+          1,
+          1
+        ],
+        "pg-t2-train-102": [
+          1,
+          1
+        ],
+        "pg-t2-train-103": [
+          1,
+          1
+        ],
+        "pg-t2-train-104": [
+          1,
+          1
+        ],
+        "pg-t2-train-105": [
+          1,
+          1
+        ],
+        "pg-t2-train-106": [
+          1,
+          1
+        ],
+        "pg-t2-train-107": [
+          1,
+          1
+        ],
+        "pg-t2-train-108": [
+          1,
+          1
+        ],
+        "pg-t2-train-109": [
+          1,
+          1
+        ],
+        "pg-t2-train-110": [
+          1,
+          1
+        ],
+        "pg-t2-train-111": [
+          1,
+          1
+        ],
+        "pg-t2-train-112": [
+          1,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          1,
+          1
+        ],
+        "pg-t2-train-115": [
+          1,
+          1
+        ],
+        "pg-t2-train-116": [
+          1,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          1,
+          1
+        ],
+        "pg-t2-train-119": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "1f4ef838d400e633740ea90747a1873b877e4964eece1e6095e7fbbc48312098"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "82f1184172fffdd7f8fb47df5b3d2db9ad875b3bfc810426be70947f116285e5",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T1",
+      "cell": "ga_p",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-p-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "07485b38005477351dae15566da68581a9a328c8b72e66f16a1fa4f3296fccb0",
+        "6cbe077cad6716787a8a278056b62ae88cd337e7b1d1484ef3e8e910c270750a"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "39c83142fb6506d36023b7a3904d67be2ac0870a64c8acf6bc18852addf6ec89",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T1",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-s-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "ce6fd1764eb65c6f4dd3270ed50fc1db9a8c4bd9a6fc6655d8610188aa74adff",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T1",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t1-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 120,
+      "rate": 1.0,
+      "interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          1,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          1,
+          1
+        ],
+        "pg-t2-train-003": [
+          1,
+          1
+        ],
+        "pg-t2-train-004": [
+          1,
+          1
+        ],
+        "pg-t2-train-005": [
+          1,
+          1
+        ],
+        "pg-t2-train-006": [
+          1,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          1,
+          1
+        ],
+        "pg-t2-train-009": [
+          1,
+          1
+        ],
+        "pg-t2-train-010": [
+          1,
+          1
+        ],
+        "pg-t2-train-011": [
+          1,
+          1
+        ],
+        "pg-t2-train-012": [
+          1,
+          1
+        ],
+        "pg-t2-train-013": [
+          1,
+          1
+        ],
+        "pg-t2-train-014": [
+          1,
+          1
+        ],
+        "pg-t2-train-015": [
+          1,
+          1
+        ],
+        "pg-t2-train-016": [
+          1,
+          1
+        ],
+        "pg-t2-train-017": [
+          1,
+          1
+        ],
+        "pg-t2-train-018": [
+          1,
+          1
+        ],
+        "pg-t2-train-019": [
+          1,
+          1
+        ],
+        "pg-t2-train-020": [
+          1,
+          1
+        ],
+        "pg-t2-train-021": [
+          1,
+          1
+        ],
+        "pg-t2-train-022": [
+          1,
+          1
+        ],
+        "pg-t2-train-023": [
+          1,
+          1
+        ],
+        "pg-t2-train-024": [
+          1,
+          1
+        ],
+        "pg-t2-train-025": [
+          1,
+          1
+        ],
+        "pg-t2-train-026": [
+          1,
+          1
+        ],
+        "pg-t2-train-027": [
+          1,
+          1
+        ],
+        "pg-t2-train-028": [
+          1,
+          1
+        ],
+        "pg-t2-train-029": [
+          1,
+          1
+        ],
+        "pg-t2-train-030": [
+          1,
+          1
+        ],
+        "pg-t2-train-031": [
+          1,
+          1
+        ],
+        "pg-t2-train-032": [
+          1,
+          1
+        ],
+        "pg-t2-train-033": [
+          1,
+          1
+        ],
+        "pg-t2-train-034": [
+          1,
+          1
+        ],
+        "pg-t2-train-035": [
+          1,
+          1
+        ],
+        "pg-t2-train-036": [
+          1,
+          1
+        ],
+        "pg-t2-train-037": [
+          1,
+          1
+        ],
+        "pg-t2-train-038": [
+          1,
+          1
+        ],
+        "pg-t2-train-039": [
+          1,
+          1
+        ],
+        "pg-t2-train-040": [
+          1,
+          1
+        ],
+        "pg-t2-train-041": [
+          1,
+          1
+        ],
+        "pg-t2-train-042": [
+          1,
+          1
+        ],
+        "pg-t2-train-043": [
+          1,
+          1
+        ],
+        "pg-t2-train-044": [
+          1,
+          1
+        ],
+        "pg-t2-train-045": [
+          1,
+          1
+        ],
+        "pg-t2-train-046": [
+          1,
+          1
+        ],
+        "pg-t2-train-047": [
+          1,
+          1
+        ],
+        "pg-t2-train-048": [
+          1,
+          1
+        ],
+        "pg-t2-train-049": [
+          1,
+          1
+        ],
+        "pg-t2-train-050": [
+          1,
+          1
+        ],
+        "pg-t2-train-051": [
+          1,
+          1
+        ],
+        "pg-t2-train-052": [
+          1,
+          1
+        ],
+        "pg-t2-train-053": [
+          1,
+          1
+        ],
+        "pg-t2-train-054": [
+          1,
+          1
+        ],
+        "pg-t2-train-055": [
+          1,
+          1
+        ],
+        "pg-t2-train-056": [
+          1,
+          1
+        ],
+        "pg-t2-train-057": [
+          1,
+          1
+        ],
+        "pg-t2-train-058": [
+          1,
+          1
+        ],
+        "pg-t2-train-059": [
+          1,
+          1
+        ],
+        "pg-t2-train-060": [
+          1,
+          1
+        ],
+        "pg-t2-train-061": [
+          1,
+          1
+        ],
+        "pg-t2-train-062": [
+          1,
+          1
+        ],
+        "pg-t2-train-063": [
+          1,
+          1
+        ],
+        "pg-t2-train-064": [
+          1,
+          1
+        ],
+        "pg-t2-train-065": [
+          1,
+          1
+        ],
+        "pg-t2-train-066": [
+          1,
+          1
+        ],
+        "pg-t2-train-067": [
+          1,
+          1
+        ],
+        "pg-t2-train-068": [
+          1,
+          1
+        ],
+        "pg-t2-train-069": [
+          1,
+          1
+        ],
+        "pg-t2-train-070": [
+          1,
+          1
+        ],
+        "pg-t2-train-071": [
+          1,
+          1
+        ],
+        "pg-t2-train-072": [
+          1,
+          1
+        ],
+        "pg-t2-train-073": [
+          1,
+          1
+        ],
+        "pg-t2-train-074": [
+          1,
+          1
+        ],
+        "pg-t2-train-075": [
+          1,
+          1
+        ],
+        "pg-t2-train-076": [
+          1,
+          1
+        ],
+        "pg-t2-train-077": [
+          1,
+          1
+        ],
+        "pg-t2-train-078": [
+          1,
+          1
+        ],
+        "pg-t2-train-079": [
+          1,
+          1
+        ],
+        "pg-t2-train-080": [
+          1,
+          1
+        ],
+        "pg-t2-train-081": [
+          1,
+          1
+        ],
+        "pg-t2-train-082": [
+          1,
+          1
+        ],
+        "pg-t2-train-083": [
+          1,
+          1
+        ],
+        "pg-t2-train-084": [
+          1,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          1,
+          1
+        ],
+        "pg-t2-train-087": [
+          1,
+          1
+        ],
+        "pg-t2-train-088": [
+          1,
+          1
+        ],
+        "pg-t2-train-089": [
+          1,
+          1
+        ],
+        "pg-t2-train-090": [
+          1,
+          1
+        ],
+        "pg-t2-train-091": [
+          1,
+          1
+        ],
+        "pg-t2-train-092": [
+          1,
+          1
+        ],
+        "pg-t2-train-093": [
+          1,
+          1
+        ],
+        "pg-t2-train-094": [
+          1,
+          1
+        ],
+        "pg-t2-train-095": [
+          1,
+          1
+        ],
+        "pg-t2-train-096": [
+          1,
+          1
+        ],
+        "pg-t2-train-097": [
+          1,
+          1
+        ],
+        "pg-t2-train-098": [
+          1,
+          1
+        ],
+        "pg-t2-train-099": [
+          1,
+          1
+        ],
+        "pg-t2-train-100": [
+          1,
+          1
+        ],
+        "pg-t2-train-101": [
+          1,
+          1
+        ],
+        "pg-t2-train-102": [
+          1,
+          1
+        ],
+        "pg-t2-train-103": [
+          1,
+          1
+        ],
+        "pg-t2-train-104": [
+          1,
+          1
+        ],
+        "pg-t2-train-105": [
+          1,
+          1
+        ],
+        "pg-t2-train-106": [
+          1,
+          1
+        ],
+        "pg-t2-train-107": [
+          1,
+          1
+        ],
+        "pg-t2-train-108": [
+          1,
+          1
+        ],
+        "pg-t2-train-109": [
+          1,
+          1
+        ],
+        "pg-t2-train-110": [
+          1,
+          1
+        ],
+        "pg-t2-train-111": [
+          1,
+          1
+        ],
+        "pg-t2-train-112": [
+          1,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          1,
+          1
+        ],
+        "pg-t2-train-115": [
+          1,
+          1
+        ],
+        "pg-t2-train-116": [
+          1,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          1,
+          1
+        ],
+        "pg-t2-train-119": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "b59b92b03c635a114d8418dadecc1161c75c01c84837efecf8f4b30f8c421121",
+      "records_sha256": "a2143ca57d82928b1c19d5298140984f642cdd0711818354e87af22d10dffc0a",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T2",
+      "cell": "ga_p",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 10,
+      "rate": 0.16666666666666666,
+      "interval": [
+        0.0931317697919145,
+        0.2803161316361453
+      ],
+      "starts": {
+        "pg-t2-ga-p-000": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-001": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-002": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-003": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-005": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-006": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-007": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-008": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-009": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-010": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-011": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-012": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-014": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-016": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-017": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-018": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-020": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-021": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-022": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-024": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-025": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-026": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-027": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-028": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-029": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-030": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-032": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-033": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-034": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-035": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-036": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-037": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-038": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-039": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-040": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-041": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-042": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-044": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-045": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-046": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-047": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-049": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-050": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-051": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-052": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-p-054": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-055": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-056": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-057": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-058": [
+          0,
+          1
+        ],
+        "pg-t2-ga-p-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 0.16666666666666666,
+      "failures": {
+        "hold_below_band": 18,
+        "over_limit_before_lift": 32
+      },
+      "limit_status": {
+        "tofu_g1": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        },
+        "tofu_g2": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "07485b38005477351dae15566da68581a9a328c8b72e66f16a1fa4f3296fccb0",
+        "6cbe077cad6716787a8a278056b62ae88cd337e7b1d1484ef3e8e910c270750a"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "39c83142fb6506d36023b7a3904d67be2ac0870a64c8acf6bc18852addf6ec89",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T2",
+      "cell": "ga_s",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 60,
+      "rows_scored": 60,
+      "refused": [],
+      "successes": 60,
+      "rate": 1.0,
+      "interval": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "starts": {
+        "pg-t2-ga-s-000": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-001": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-002": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-003": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-004": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-005": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-006": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-007": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-008": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-009": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-010": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-011": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-012": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-013": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-014": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-015": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-016": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-017": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-018": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-019": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-020": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-021": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-022": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-023": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-024": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-025": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-026": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-027": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-028": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-029": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-030": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-031": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-032": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-033": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-034": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-035": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-036": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-037": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-038": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-039": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-040": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-041": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-042": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-043": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-044": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-045": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-046": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-047": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-048": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-049": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-050": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-051": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-052": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-053": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-054": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-055": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-056": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-057": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-058": [
+          1,
+          1
+        ],
+        "pg-t2-ga-s-059": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 1.0,
+      "failures": {},
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "ce6fd1764eb65c6f4dd3270ed50fc1db9a8c4bd9a6fc6655d8610188aa74adff",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": false,
+      "status": "non-headline"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T2",
+      "cell": "train",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 66,
+      "rate": 0.55,
+      "interval": [
+        0.4608154341968757,
+        0.6360826491612539
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          0,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          0,
+          1
+        ],
+        "pg-t2-train-003": [
+          0,
+          1
+        ],
+        "pg-t2-train-004": [
+          1,
+          1
+        ],
+        "pg-t2-train-005": [
+          1,
+          1
+        ],
+        "pg-t2-train-006": [
+          0,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          1,
+          1
+        ],
+        "pg-t2-train-009": [
+          1,
+          1
+        ],
+        "pg-t2-train-010": [
+          1,
+          1
+        ],
+        "pg-t2-train-011": [
+          1,
+          1
+        ],
+        "pg-t2-train-012": [
+          1,
+          1
+        ],
+        "pg-t2-train-013": [
+          1,
+          1
+        ],
+        "pg-t2-train-014": [
+          1,
+          1
+        ],
+        "pg-t2-train-015": [
+          0,
+          1
+        ],
+        "pg-t2-train-016": [
+          0,
+          1
+        ],
+        "pg-t2-train-017": [
+          0,
+          1
+        ],
+        "pg-t2-train-018": [
+          0,
+          1
+        ],
+        "pg-t2-train-019": [
+          0,
+          1
+        ],
+        "pg-t2-train-020": [
+          1,
+          1
+        ],
+        "pg-t2-train-021": [
+          0,
+          1
+        ],
+        "pg-t2-train-022": [
+          0,
+          1
+        ],
+        "pg-t2-train-023": [
+          1,
+          1
+        ],
+        "pg-t2-train-024": [
+          0,
+          1
+        ],
+        "pg-t2-train-025": [
+          1,
+          1
+        ],
+        "pg-t2-train-026": [
+          1,
+          1
+        ],
+        "pg-t2-train-027": [
+          1,
+          1
+        ],
+        "pg-t2-train-028": [
+          1,
+          1
+        ],
+        "pg-t2-train-029": [
+          1,
+          1
+        ],
+        "pg-t2-train-030": [
+          1,
+          1
+        ],
+        "pg-t2-train-031": [
+          1,
+          1
+        ],
+        "pg-t2-train-032": [
+          1,
+          1
+        ],
+        "pg-t2-train-033": [
+          1,
+          1
+        ],
+        "pg-t2-train-034": [
+          1,
+          1
+        ],
+        "pg-t2-train-035": [
+          0,
+          1
+        ],
+        "pg-t2-train-036": [
+          0,
+          1
+        ],
+        "pg-t2-train-037": [
+          1,
+          1
+        ],
+        "pg-t2-train-038": [
+          0,
+          1
+        ],
+        "pg-t2-train-039": [
+          0,
+          1
+        ],
+        "pg-t2-train-040": [
+          0,
+          1
+        ],
+        "pg-t2-train-041": [
+          1,
+          1
+        ],
+        "pg-t2-train-042": [
+          1,
+          1
+        ],
+        "pg-t2-train-043": [
+          1,
+          1
+        ],
+        "pg-t2-train-044": [
+          0,
+          1
+        ],
+        "pg-t2-train-045": [
+          1,
+          1
+        ],
+        "pg-t2-train-046": [
+          1,
+          1
+        ],
+        "pg-t2-train-047": [
+          0,
+          1
+        ],
+        "pg-t2-train-048": [
+          1,
+          1
+        ],
+        "pg-t2-train-049": [
+          1,
+          1
+        ],
+        "pg-t2-train-050": [
+          0,
+          1
+        ],
+        "pg-t2-train-051": [
+          0,
+          1
+        ],
+        "pg-t2-train-052": [
+          1,
+          1
+        ],
+        "pg-t2-train-053": [
+          1,
+          1
+        ],
+        "pg-t2-train-054": [
+          0,
+          1
+        ],
+        "pg-t2-train-055": [
+          0,
+          1
+        ],
+        "pg-t2-train-056": [
+          1,
+          1
+        ],
+        "pg-t2-train-057": [
+          0,
+          1
+        ],
+        "pg-t2-train-058": [
+          1,
+          1
+        ],
+        "pg-t2-train-059": [
+          0,
+          1
+        ],
+        "pg-t2-train-060": [
+          0,
+          1
+        ],
+        "pg-t2-train-061": [
+          0,
+          1
+        ],
+        "pg-t2-train-062": [
+          1,
+          1
+        ],
+        "pg-t2-train-063": [
+          0,
+          1
+        ],
+        "pg-t2-train-064": [
+          0,
+          1
+        ],
+        "pg-t2-train-065": [
+          0,
+          1
+        ],
+        "pg-t2-train-066": [
+          1,
+          1
+        ],
+        "pg-t2-train-067": [
+          1,
+          1
+        ],
+        "pg-t2-train-068": [
+          1,
+          1
+        ],
+        "pg-t2-train-069": [
+          0,
+          1
+        ],
+        "pg-t2-train-070": [
+          0,
+          1
+        ],
+        "pg-t2-train-071": [
+          1,
+          1
+        ],
+        "pg-t2-train-072": [
+          1,
+          1
+        ],
+        "pg-t2-train-073": [
+          0,
+          1
+        ],
+        "pg-t2-train-074": [
+          0,
+          1
+        ],
+        "pg-t2-train-075": [
+          1,
+          1
+        ],
+        "pg-t2-train-076": [
+          1,
+          1
+        ],
+        "pg-t2-train-077": [
+          0,
+          1
+        ],
+        "pg-t2-train-078": [
+          1,
+          1
+        ],
+        "pg-t2-train-079": [
+          0,
+          1
+        ],
+        "pg-t2-train-080": [
+          0,
+          1
+        ],
+        "pg-t2-train-081": [
+          0,
+          1
+        ],
+        "pg-t2-train-082": [
+          1,
+          1
+        ],
+        "pg-t2-train-083": [
+          0,
+          1
+        ],
+        "pg-t2-train-084": [
+          0,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          1,
+          1
+        ],
+        "pg-t2-train-087": [
+          0,
+          1
+        ],
+        "pg-t2-train-088": [
+          1,
+          1
+        ],
+        "pg-t2-train-089": [
+          1,
+          1
+        ],
+        "pg-t2-train-090": [
+          1,
+          1
+        ],
+        "pg-t2-train-091": [
+          1,
+          1
+        ],
+        "pg-t2-train-092": [
+          1,
+          1
+        ],
+        "pg-t2-train-093": [
+          0,
+          1
+        ],
+        "pg-t2-train-094": [
+          1,
+          1
+        ],
+        "pg-t2-train-095": [
+          1,
+          1
+        ],
+        "pg-t2-train-096": [
+          1,
+          1
+        ],
+        "pg-t2-train-097": [
+          0,
+          1
+        ],
+        "pg-t2-train-098": [
+          0,
+          1
+        ],
+        "pg-t2-train-099": [
+          0,
+          1
+        ],
+        "pg-t2-train-100": [
+          1,
+          1
+        ],
+        "pg-t2-train-101": [
+          0,
+          1
+        ],
+        "pg-t2-train-102": [
+          0,
+          1
+        ],
+        "pg-t2-train-103": [
+          1,
+          1
+        ],
+        "pg-t2-train-104": [
+          0,
+          1
+        ],
+        "pg-t2-train-105": [
+          0,
+          1
+        ],
+        "pg-t2-train-106": [
+          0,
+          1
+        ],
+        "pg-t2-train-107": [
+          1,
+          1
+        ],
+        "pg-t2-train-108": [
+          0,
+          1
+        ],
+        "pg-t2-train-109": [
+          1,
+          1
+        ],
+        "pg-t2-train-110": [
+          0,
+          1
+        ],
+        "pg-t2-train-111": [
+          1,
+          1
+        ],
+        "pg-t2-train-112": [
+          0,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          1,
+          1
+        ],
+        "pg-t2-train-115": [
+          1,
+          1
+        ],
+        "pg-t2-train-116": [
+          0,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          1,
+          1
+        ],
+        "pg-t2-train-119": [
+          1,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 0.55,
+      "failures": {
+        "hold_below_band": 3,
+        "over_limit_before_lift": 51
+      },
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "3b851f60ef2088574ac6831f54fa26b5abe58e3f047a317dc482cf07e169e6d3"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "a2143ca57d82928b1c19d5298140984f642cdd0711818354e87af22d10dffc0a",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    },
+    {
+      "model": "scripted-width",
+      "seed": 0,
+      "checkpoint_sha256": "1c10068bd4d7eabe334f5f9c45ba2641ea7ab753750c1fe2f354a50b57c841b9",
+      "task": "PG-T2",
+      "cell": "train_half",
+      "scorer": {
+        "id": "pgb-t2-v1",
+        "version": "1.0.0"
+      },
+      "rows_frozen": 120,
+      "rows_scored": 120,
+      "refused": [],
+      "successes": 9,
+      "rate": 0.075,
+      "interval": [
+        0.03995711539596028,
+        0.1364091760599377
+      ],
+      "starts": {
+        "pg-t2-train-000": [
+          1,
+          1
+        ],
+        "pg-t2-train-001": [
+          1,
+          1
+        ],
+        "pg-t2-train-002": [
+          0,
+          1
+        ],
+        "pg-t2-train-003": [
+          0,
+          1
+        ],
+        "pg-t2-train-004": [
+          0,
+          1
+        ],
+        "pg-t2-train-005": [
+          0,
+          1
+        ],
+        "pg-t2-train-006": [
+          1,
+          1
+        ],
+        "pg-t2-train-007": [
+          1,
+          1
+        ],
+        "pg-t2-train-008": [
+          0,
+          1
+        ],
+        "pg-t2-train-009": [
+          0,
+          1
+        ],
+        "pg-t2-train-010": [
+          0,
+          1
+        ],
+        "pg-t2-train-011": [
+          0,
+          1
+        ],
+        "pg-t2-train-012": [
+          0,
+          1
+        ],
+        "pg-t2-train-013": [
+          0,
+          1
+        ],
+        "pg-t2-train-014": [
+          0,
+          1
+        ],
+        "pg-t2-train-015": [
+          0,
+          1
+        ],
+        "pg-t2-train-016": [
+          0,
+          1
+        ],
+        "pg-t2-train-017": [
+          0,
+          1
+        ],
+        "pg-t2-train-018": [
+          0,
+          1
+        ],
+        "pg-t2-train-019": [
+          0,
+          1
+        ],
+        "pg-t2-train-020": [
+          0,
+          1
+        ],
+        "pg-t2-train-021": [
+          1,
+          1
+        ],
+        "pg-t2-train-022": [
+          0,
+          1
+        ],
+        "pg-t2-train-023": [
+          0,
+          1
+        ],
+        "pg-t2-train-024": [
+          0,
+          1
+        ],
+        "pg-t2-train-025": [
+          0,
+          1
+        ],
+        "pg-t2-train-026": [
+          0,
+          1
+        ],
+        "pg-t2-train-027": [
+          0,
+          1
+        ],
+        "pg-t2-train-028": [
+          0,
+          1
+        ],
+        "pg-t2-train-029": [
+          0,
+          1
+        ],
+        "pg-t2-train-030": [
+          0,
+          1
+        ],
+        "pg-t2-train-031": [
+          0,
+          1
+        ],
+        "pg-t2-train-032": [
+          0,
+          1
+        ],
+        "pg-t2-train-033": [
+          0,
+          1
+        ],
+        "pg-t2-train-034": [
+          0,
+          1
+        ],
+        "pg-t2-train-035": [
+          0,
+          1
+        ],
+        "pg-t2-train-036": [
+          0,
+          1
+        ],
+        "pg-t2-train-037": [
+          0,
+          1
+        ],
+        "pg-t2-train-038": [
+          0,
+          1
+        ],
+        "pg-t2-train-039": [
+          0,
+          1
+        ],
+        "pg-t2-train-040": [
+          0,
+          1
+        ],
+        "pg-t2-train-041": [
+          0,
+          1
+        ],
+        "pg-t2-train-042": [
+          0,
+          1
+        ],
+        "pg-t2-train-043": [
+          0,
+          1
+        ],
+        "pg-t2-train-044": [
+          0,
+          1
+        ],
+        "pg-t2-train-045": [
+          0,
+          1
+        ],
+        "pg-t2-train-046": [
+          0,
+          1
+        ],
+        "pg-t2-train-047": [
+          0,
+          1
+        ],
+        "pg-t2-train-048": [
+          0,
+          1
+        ],
+        "pg-t2-train-049": [
+          0,
+          1
+        ],
+        "pg-t2-train-050": [
+          0,
+          1
+        ],
+        "pg-t2-train-051": [
+          0,
+          1
+        ],
+        "pg-t2-train-052": [
+          0,
+          1
+        ],
+        "pg-t2-train-053": [
+          0,
+          1
+        ],
+        "pg-t2-train-054": [
+          0,
+          1
+        ],
+        "pg-t2-train-055": [
+          0,
+          1
+        ],
+        "pg-t2-train-056": [
+          0,
+          1
+        ],
+        "pg-t2-train-057": [
+          0,
+          1
+        ],
+        "pg-t2-train-058": [
+          0,
+          1
+        ],
+        "pg-t2-train-059": [
+          0,
+          1
+        ],
+        "pg-t2-train-060": [
+          0,
+          1
+        ],
+        "pg-t2-train-061": [
+          0,
+          1
+        ],
+        "pg-t2-train-062": [
+          0,
+          1
+        ],
+        "pg-t2-train-063": [
+          0,
+          1
+        ],
+        "pg-t2-train-064": [
+          0,
+          1
+        ],
+        "pg-t2-train-065": [
+          0,
+          1
+        ],
+        "pg-t2-train-066": [
+          0,
+          1
+        ],
+        "pg-t2-train-067": [
+          0,
+          1
+        ],
+        "pg-t2-train-068": [
+          0,
+          1
+        ],
+        "pg-t2-train-069": [
+          0,
+          1
+        ],
+        "pg-t2-train-070": [
+          0,
+          1
+        ],
+        "pg-t2-train-071": [
+          0,
+          1
+        ],
+        "pg-t2-train-072": [
+          0,
+          1
+        ],
+        "pg-t2-train-073": [
+          0,
+          1
+        ],
+        "pg-t2-train-074": [
+          0,
+          1
+        ],
+        "pg-t2-train-075": [
+          0,
+          1
+        ],
+        "pg-t2-train-076": [
+          0,
+          1
+        ],
+        "pg-t2-train-077": [
+          1,
+          1
+        ],
+        "pg-t2-train-078": [
+          0,
+          1
+        ],
+        "pg-t2-train-079": [
+          0,
+          1
+        ],
+        "pg-t2-train-080": [
+          0,
+          1
+        ],
+        "pg-t2-train-081": [
+          0,
+          1
+        ],
+        "pg-t2-train-082": [
+          0,
+          1
+        ],
+        "pg-t2-train-083": [
+          0,
+          1
+        ],
+        "pg-t2-train-084": [
+          0,
+          1
+        ],
+        "pg-t2-train-085": [
+          1,
+          1
+        ],
+        "pg-t2-train-086": [
+          0,
+          1
+        ],
+        "pg-t2-train-087": [
+          0,
+          1
+        ],
+        "pg-t2-train-088": [
+          0,
+          1
+        ],
+        "pg-t2-train-089": [
+          0,
+          1
+        ],
+        "pg-t2-train-090": [
+          0,
+          1
+        ],
+        "pg-t2-train-091": [
+          0,
+          1
+        ],
+        "pg-t2-train-092": [
+          0,
+          1
+        ],
+        "pg-t2-train-093": [
+          0,
+          1
+        ],
+        "pg-t2-train-094": [
+          0,
+          1
+        ],
+        "pg-t2-train-095": [
+          0,
+          1
+        ],
+        "pg-t2-train-096": [
+          0,
+          1
+        ],
+        "pg-t2-train-097": [
+          0,
+          1
+        ],
+        "pg-t2-train-098": [
+          0,
+          1
+        ],
+        "pg-t2-train-099": [
+          0,
+          1
+        ],
+        "pg-t2-train-100": [
+          0,
+          1
+        ],
+        "pg-t2-train-101": [
+          0,
+          1
+        ],
+        "pg-t2-train-102": [
+          0,
+          1
+        ],
+        "pg-t2-train-103": [
+          0,
+          1
+        ],
+        "pg-t2-train-104": [
+          0,
+          1
+        ],
+        "pg-t2-train-105": [
+          0,
+          1
+        ],
+        "pg-t2-train-106": [
+          0,
+          1
+        ],
+        "pg-t2-train-107": [
+          0,
+          1
+        ],
+        "pg-t2-train-108": [
+          0,
+          1
+        ],
+        "pg-t2-train-109": [
+          0,
+          1
+        ],
+        "pg-t2-train-110": [
+          0,
+          1
+        ],
+        "pg-t2-train-111": [
+          0,
+          1
+        ],
+        "pg-t2-train-112": [
+          0,
+          1
+        ],
+        "pg-t2-train-113": [
+          1,
+          1
+        ],
+        "pg-t2-train-114": [
+          0,
+          1
+        ],
+        "pg-t2-train-115": [
+          0,
+          1
+        ],
+        "pg-t2-train-116": [
+          0,
+          1
+        ],
+        "pg-t2-train-117": [
+          1,
+          1
+        ],
+        "pg-t2-train-118": [
+          0,
+          1
+        ],
+        "pg-t2-train-119": [
+          0,
+          1
+        ]
+      },
+      "non_finite_rows": 0,
+      "force_not_valid_rows": 0,
+      "rate_without_force_not_valid": 0.075,
+      "failures": {
+        "hold_below_band": 68,
+        "over_limit_before_lift": 43
+      },
+      "limit_status": {
+        "tofu_g3": {
+          "status": "Set by the benchmark, not measured",
+          "role": "scored",
+          "pilot": false
+        }
+      },
+      "rollout_signatures": [
+        "1f4ef838d400e633740ea90747a1873b877e4964eece1e6095e7fbbc48312098"
+      ],
+      "scoring_signature": "dcb79895add8844a16c8f9ae8142ebd5ffcb6159dad5012ed77d429a9c123d1e",
+      "records_sha256": "277e40124280e120177e7becd77509bb894baaae399c2f72435d775c0e16fca9",
+      "gpu": "NVIDIA H200",
+      "gpu_as_declared": true,
+      "headline_cell": true,
+      "status": "complete"
+    }
+  ],
+  "status": "partial",
+  "renumbered": {
+    "from": "1.0.0rc1",
+    "file_sha256": "c4560b7b406b86e3b5dde3c2fde04f2290b8ec9335a1a05108c8d308372d2eb4",
+    "why": "Scored by 1.0.0rc1. The frozen rows, the limits and all else that the signatures hold are the same in 1.0.0: only the number, and the signatures that hold it, were changed."
+  }
+}

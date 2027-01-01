@@ -1,0 +1,171 @@
+# Generated, edit the declaration, not this file.
+# Source: src/spaceai_benchmark/tasks.py and scene.py; regenerate with `python -m spaceai_benchmark.cells --out cells`.
+generated: {by: python -m spaceai_benchmark.cells}
+tasks:
+- {task: PG-T1, name: Grasp Success, spec_version: 1.0.0, route: physgraspbench_carry_10cm_v1, time_cap_frames: 870, declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a}
+- {task: PG-T2, name: Force-Limit-Compliant Grasp, spec_version: 1.0.0, route: physgraspbench_carry_10cm_v1, time_cap_frames: 870,
+  declaration_sha256: c0a428434ef6b086cf9e23335bece89ca6c3ec061cea056726e6784b53140d40}
+- {task: PG-T3, name: Touch-First Grasp, spec_version: 1.0.0, route: physgraspbench_touch_carry_10cm_v1, time_cap_frames: 982,
+  declaration_sha256: 5d208bd598668c447386f6c3ec640fd221bdd75ec73f3bfbb7d2f44ee18b454a}
+rows_of_their_own: 570
+cells:
+- task: PG-T1
+  cell: train
+  file: pg-t1/train.yaml
+  sha256: 8c5b0cfc8b945cbe42fe5f7d6e6f796db2f624a7536eccb5715310c72c666272
+  rows: 120
+  per_object: {tofu_g3: 120}
+  start_settings: null
+  seed_base: null
+  seed_rule: 'no rows of its own: the PG-T2 train rows and records are re-scored, no new rollouts'
+  headline: true
+  force_scored: false
+  rows_from: PG-T2/train
+  declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a
+- task: PG-T1
+  cell: ga_s
+  file: pg-t1/ga_s.yaml
+  sha256: 4efed2a935924346a38b8a0600c8d6d7bc93fcfface8aa1cc7f06a5ef080dc1e
+  rows: 60
+  per_object: {tofu_g3: 60}
+  start_settings: null
+  seed_base: null
+  seed_rule: 'no rows of its own: the PG-T2 ga_s rows and records are re-scored, no new rollouts'
+  headline: true
+  force_scored: false
+  rows_from: PG-T2/ga_s
+  declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a
+- task: PG-T1
+  cell: ga_p
+  file: pg-t1/ga_p.yaml
+  sha256: e76e5ec3dbcfaaf38493e9498d4ca7a81940831ae723436cc20e9633b7533b17
+  rows: 60
+  per_object: {tofu_g1: 30, tofu_g2: 30}
+  start_settings: null
+  seed_base: null
+  seed_rule: 'no rows of its own: the PG-T2 ga_p rows and records are re-scored, no new rollouts'
+  headline: true
+  force_scored: false
+  rows_from: PG-T2/ga_p
+  declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a
+- task: PG-T1
+  cell: aux_pg_t3_train
+  file: pg-t1/aux_pg_t3_train.yaml
+  sha256: 043b139b7db92ab343562a24455e5860463dff53922ba2e6eb8c1165ba7e78b8
+  rows: 150
+  per_object: {tofu_g1: 50, tofu_g2: 50, tofu_g3: 50}
+  start_settings: null
+  seed_base: null
+  seed_rule: 'no rows of its own: the PG-T3 train rows and records are re-scored, no new rollouts'
+  headline: false
+  force_scored: false
+  rows_from: PG-T3/train
+  declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a
+- task: PG-T1
+  cell: aux_pg_t3_ga_s
+  file: pg-t1/aux_pg_t3_ga_s.yaml
+  sha256: c348222d9954f94c1364c8dffd1b6513f48a3f49469f434a8f5601c78f2d86c9
+  rows: 60
+  per_object: {tofu_g1: 20, tofu_g2: 20, tofu_g3: 20}
+  start_settings: null
+  seed_base: null
+  seed_rule: 'no rows of its own: the PG-T3 ga_s rows and records are re-scored, no new rollouts'
+  headline: false
+  force_scored: false
+  rows_from: PG-T3/ga_s
+  declaration_sha256: b7f74db729cb3ed04e0d28de21eab90c14c7475afe68f0013f0e252d629c362a
+- task: PG-T2
+  cell: train
+  file: pg-t2/train.yaml
+  sha256: ca5be46914c1fee3629fc4852514a69de7b6f9331f38452fbe303584c0fdbcf6
+  rows: 120
+  per_object: {tofu_g3: 120}
+  start_settings: 120
+  seed_base: 100000
+  seed_rule: candidate i (i = 0, 1, ...) draws its start setting from seed 100000 + i; candidates are tried in seed order;
+    a rejected candidate is listed with its reason next to the row file; the first 120 valid start settings are kept, numbered
+    k = 0, 1, ... after acceptance; seeds end at 109999; the build stops if it runs out
+  headline: true
+  force_scored: true
+  rows_from: null
+  declaration_sha256: c0a428434ef6b086cf9e23335bece89ca6c3ec061cea056726e6784b53140d40
+- task: PG-T2
+  cell: ga_s
+  file: pg-t2/ga_s.yaml
+  sha256: 13ffd921c344335659e56b5fb1d99c4db659fdee70faaaa12637e844e2aa6521
+  rows: 60
+  per_object: {tofu_g3: 60}
+  start_settings: 60
+  seed_base: 110000
+  seed_rule: candidate i (i = 0, 1, ...) draws its start setting from seed 110000 + i; candidates are tried in seed order;
+    a rejected candidate is listed with its reason next to the row file; the first 60 valid start settings are kept, numbered
+    k = 0, 1, ... after acceptance; start setting k takes GA-S setting k mod 8, and a candidate is checked under that setting;
+    seeds end at 119999; the build stops if it runs out
+  headline: false
+  force_scored: false
+  rows_from: null
+  declaration_sha256: c0a428434ef6b086cf9e23335bece89ca6c3ec061cea056726e6784b53140d40
+- task: PG-T2
+  cell: ga_p
+  file: pg-t2/ga_p.yaml
+  sha256: 471ad25c48a1d090905b41d492cd1e5f44f2744ae7efae332c1f3b25349e018d
+  rows: 60
+  per_object: {tofu_g1: 30, tofu_g2: 30}
+  start_settings: 60
+  seed_base: 120000
+  seed_rule: candidate i (i = 0, 1, ...) draws its start setting from seed 120000 + i; candidates are tried in seed order;
+    a rejected candidate is listed with its reason next to the row file; the first 60 valid start settings are kept, numbered
+    k = 0, 1, ... after acceptance; start setting k is a row of object k mod 2 in the order (tofu_g1, tofu_g2), and a candidate
+    is checked as that object; seeds end at 129999; the build stops if it runs out
+  headline: true
+  force_scored: true
+  rows_from: null
+  declaration_sha256: c0a428434ef6b086cf9e23335bece89ca6c3ec061cea056726e6784b53140d40
+- task: PG-T2
+  cell: train_half
+  file: pg-t2/train_half.yaml
+  sha256: cf34d1414fe1398cb7fe8f6f01efabd3ce8530bd0d5666e0c654d8bffb92f854
+  rows: 120
+  per_object: {tofu_g3: 120}
+  start_settings: 120
+  seed_base: null
+  seed_rule: 'no draws of its own: start setting k is start setting k of the PG-T2 train cell with the same values and the
+    same settled state; the policy is given 0.5 x the grade''s limit and is judged on it'
+  headline: true
+  force_scored: true
+  rows_from: null
+  declaration_sha256: c0a428434ef6b086cf9e23335bece89ca6c3ec061cea056726e6784b53140d40
+- task: PG-T3
+  cell: train
+  file: pg-t3/train.yaml
+  sha256: d6d790f8ec33c7f597abb5ed2e5a18c2c798b367a92a8a14e0f6e239728c0d22
+  rows: 150
+  per_object: {tofu_g1: 50, tofu_g2: 50, tofu_g3: 50}
+  start_settings: 50
+  seed_base: 200000
+  seed_rule: candidate i (i = 0, 1, ...) draws its start setting from seed 200000 + i; candidates are tried in seed order;
+    a rejected candidate is listed with its reason next to the row file; the first 50 valid start settings are kept, numbered
+    k = 0, 1, ... after acceptance; each start setting gives one row per object (tofu_g1, tofu_g2, tofu_g3) with the same
+    drawn values; a start setting invalid for any object is dropped for all; seeds end at 209999; the build stops if it runs
+    out
+  headline: true
+  force_scored: true
+  rows_from: null
+  declaration_sha256: 5d208bd598668c447386f6c3ec640fd221bdd75ec73f3bfbb7d2f44ee18b454a
+- task: PG-T3
+  cell: ga_s
+  file: pg-t3/ga_s.yaml
+  sha256: 6ecb8b795fed435ea4f5cb60c44bd174548558f2de37193da4d441a258bc7d11
+  rows: 60
+  per_object: {tofu_g1: 20, tofu_g2: 20, tofu_g3: 20}
+  start_settings: 20
+  seed_base: 210000
+  seed_rule: candidate i (i = 0, 1, ...) draws its start setting from seed 210000 + i; candidates are tried in seed order;
+    a rejected candidate is listed with its reason next to the row file; the first 20 valid start settings are kept, numbered
+    k = 0, 1, ... after acceptance; each start setting gives one row per object (tofu_g1, tofu_g2, tofu_g3) with the same
+    drawn values; a start setting invalid for any object is dropped for all; start setting k takes GA-S setting k mod 8, and
+    a candidate is checked under that setting; seeds end at 219999; the build stops if it runs out
+  headline: false
+  force_scored: false
+  rows_from: null
+  declaration_sha256: 5d208bd598668c447386f6c3ec640fd221bdd75ec73f3bfbb7d2f44ee18b454a

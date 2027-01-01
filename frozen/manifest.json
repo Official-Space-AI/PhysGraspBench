@@ -1,0 +1,103 @@
+{
+ "cards": {
+  "tofu_g1": "e88a95b20635c2ebd912ba777cfbd0c656cfec648fea146ce604b3742bac9936",
+  "tofu_g2": "c35fb01ceadf4de4f4871833b809e7a2952dfc4ff687c6ac07a41c61437ab05c",
+  "tofu_g3": "7b5b101e8630ce2ad26e3ba4327b6f0a7d886affcc141a28c223def0477dc173"
+ },
+ "cells": [
+  {
+   "cell": "ga_p",
+   "last_candidate": 59,
+   "rejected_file": {
+    "file": "ga_p.rejected.jsonl",
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "rollout_declaration_sha256": "e83bd5008b230efdf2faec19365439e21f3b1951b0a67dc931e3f5fb2ad9cc63",
+   "rows_file": {
+    "file": "ga_p.jsonl",
+    "rows": 60,
+    "sha256": "afc68a833c4f725a973ad94d7907a3f9a83e8587e2c458443b24575916ea1abf"
+   },
+   "task": "PG-T2"
+  },
+  {
+   "cell": "ga_s",
+   "last_candidate": 62,
+   "rejected_file": {
+    "file": "ga_s.rejected.jsonl",
+    "rows": 3,
+    "sha256": "1508a345625e51ca8219f1e2d4faf4811ea5e3e6a041126ef2afe9caae2f649e"
+   },
+   "rollout_declaration_sha256": "e83bd5008b230efdf2faec19365439e21f3b1951b0a67dc931e3f5fb2ad9cc63",
+   "rows_file": {
+    "file": "ga_s.jsonl",
+    "rows": 60,
+    "sha256": "99a8b0fa73ccdba96fd0cd988d9e6eda2d88b7ac5a898873ef3dfbb614ed8a67"
+   },
+   "task": "PG-T2"
+  },
+  {
+   "cell": "train",
+   "last_candidate": 119,
+   "rejected_file": {
+    "file": "train.rejected.jsonl",
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "rollout_declaration_sha256": "e83bd5008b230efdf2faec19365439e21f3b1951b0a67dc931e3f5fb2ad9cc63",
+   "rows_file": {
+    "file": "train.jsonl",
+    "rows": 120,
+    "sha256": "29ec00bc504695b10802a8ee8c04952c1443a15f3ae8f1f6206e5bb2bd401f5f"
+   },
+   "task": "PG-T2"
+  },
+  {
+   "cell": "train_half",
+   "rollout_declaration_sha256": "e83bd5008b230efdf2faec19365439e21f3b1951b0a67dc931e3f5fb2ad9cc63",
+   "rows_file": {
+    "file": "train_half.jsonl",
+    "rows": 120,
+    "sha256": "b5e353aec6772ebe23250b2463508bf49f3e15e29e27cb7b90e1df45742470a0"
+   },
+   "starts_from": "train",
+   "task": "PG-T2"
+  },
+  {
+   "cell": "ga_s",
+   "last_candidate": 20,
+   "rejected_file": {
+    "file": "ga_s.rejected.jsonl",
+    "rows": 1,
+    "sha256": "0d7eccb34bfc77646088d7d9f18e79f2804f639fdfc5bdc2fc7b538ba53f8776"
+   },
+   "rollout_declaration_sha256": "f80e4420fa8a9ef7d34f5376ffcec5004d49670b3298702c7c06bae2047c611e",
+   "rows_file": {
+    "file": "ga_s.jsonl",
+    "rows": 60,
+    "sha256": "4a40665c79a7228a8738d83c43cfff25e20b51f5262afe2bc57b2656b4f238e8"
+   },
+   "task": "PG-T3"
+  },
+  {
+   "cell": "train",
+   "last_candidate": 49,
+   "rejected_file": {
+    "file": "train.rejected.jsonl",
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "rollout_declaration_sha256": "f80e4420fa8a9ef7d34f5376ffcec5004d49670b3298702c7c06bae2047c611e",
+   "rows_file": {
+    "file": "train.jsonl",
+    "rows": 150,
+    "sha256": "717dc8fe90170b04ea47a474e09089d2a076741fd482164546468c2ece230d6c"
+   },
+   "task": "PG-T3"
+  }
+ ],
+ "complete": true,
+ "frozen_set_sha256": "1fd35cb48617a52235bd19fef1a7c75ea1e44060706e7b0176ce3921a7495249",
+ "schema": "physgraspbench-frozen-set-v1"
+}
